@@ -1,0 +1,420 @@
+/* =========================================================
+   36-plus.css — additions for v3 (counter, memes, card,
+   section footers, signature) + a polish pass.
+   Loaded after 35-style4.css so it can refine it.
+   ========================================================= */
+
+/* ---------- the live counter ---------- */
+
+.ys-live {
+  position: relative;
+  margin-top: clamp(22px, 6vw, 30px);
+  padding: 18px 14px 14px;
+  border: 1px solid rgba(232, 194, 122, 0.28);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
+  box-shadow: 0 26px 60px rgba(9, 4, 8, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.ys-live-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.ys-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow: 0 0 0 0 rgba(233, 164, 183, 0.55);
+  animation: ys-beat 1.6s infinite;
+}
+
+.ys-live-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.ys-live-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px 4px;
+}
+
+.ys-live-cell + .ys-live-cell::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -2px;
+  top: 16%;
+  bottom: 16%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+}
+
+.ys-live-num {
+  font-weight: 800;
+  font-size: clamp(24px, 7.6vw, 36px);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  text-shadow: 0 8px 24px rgba(233, 164, 183, 0.28);
+  animation: ys-tick 0.5s var(--ease) both;
+}
+
+.ys-live-label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.ys-live-cell.is-beating .ys-live-num {
+  color: var(--rose);
+}
+
+.ys-live-foot {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 11.5px;
+  color: rgba(209, 189, 198, 0.68);
+}
+
+@keyframes ys-tick {
+  from {
+    opacity: 0.2;
+    transform: translateY(-7px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- quiz memes ---------- */
+
+.ys-quiz-feedback .ys-meme {
+  max-width: 300px;
+  margin: 6px auto 14px;
+}
+
+.ys-meme {
+  overflow: hidden;
+  margin: 0;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 20px 44px rgba(9, 4, 8, 0.45);
+  transform: rotate(-1deg);
+  animation: ys-rise 0.6s var(--ease) both;
+}
+
+.ys-meme img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.ys-meme figcaption {
+  padding: 10px 12px 12px;
+  color: #7b4a58;
+  font-size: 13.5px;
+  text-align: center;
+}
+
+/* ---------- section footers: slogan slot + M.A.M ---------- */
+
+.ys-sec-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(34px, 8vw, 52px);
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(209, 189, 198, 0.5);
+}
+
+.ys-sec-slogan {
+  flex: 0 1 auto;
+  direction: rtl;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: rgba(232, 194, 122, 0.72);
+}
+
+.ys-sec-rule {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(232, 194, 122, 0.35), rgba(232, 194, 122, 0));
+}
+
+.ys-sec-mark {
+  flex: 0 0 auto;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: rgba(232, 194, 122, 0.85);
+}
+
+.ys-finale .ys-sec-foot {
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+/* ---------- signature inside the letter ---------- */
+
+.ys-sign-mark {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  color: rgba(122, 74, 88, 0.8);
+}
+
+.ys-paper-sealed {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.ys-paper-sealed p {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+/* ---------- the code field ---------- */
+
+.ys-input::placeholder {
+  direction: rtl;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 18px;
+  letter-spacing: 0;
+  text-align: center;
+  color: rgba(209, 189, 198, 0.62);
+}
+
+/* ---------- the teasing wrong-code message ---------- */
+
+.ys-error p {
+  margin: 0;
+}
+
+.ys-error.is-shake {
+  animation: ys-shake 0.55s var(--ease) both;
+}
+
+.ys-error.is-shake p:first-child {
+  font-size: 14.5px;
+}
+
+.ys-error.is-shake p:last-child {
+  margin-top: 4px;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* ---------- the saved card sheet ---------- */
+
+.ys-card-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  background: rgba(12, 7, 11, 0.9);
+  animation: ys-fade-up 0.4s var(--ease) both;
+}
+
+.ys-card-sheet img {
+  max-width: min(86vw, 420px);
+  max-height: 62vh;
+  border-radius: 18px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+}
+
+.ys-card-sheet p {
+  max-width: 320px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ---------- polish pass ---------- */
+
+.ys-hero-title {
+  text-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.ys-hero-photo-frame {
+  box-shadow: 0 32px 70px rgba(9, 4, 8, 0.55), inset 0 0 0 1px rgba(232, 194, 122, 0.35);
+}
+
+.ys-hero-photo-frame img {
+  transform-origin: 50% 45%;
+}
+
+.ys-band-cap {
+  font-family: var(--serif);
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+.ys-btn {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.3s var(--ease);
+}
+
+.ys-btn:active {
+  transform: scale(0.985);
+}
+
+.ys-choice {
+  transition: transform 0.35s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.ys-shot {
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+
+.ys-paper {
+  box-shadow: 0 34px 80px rgba(9, 4, 8, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+.ys-section {
+  border-top-color: rgba(232, 194, 122, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ys-live-num,
+  .ys-meme,
+  .ys-card-sheet {
+    animation: none;
+  }
+}
+
+/* ---------- fixes after the first live pass ---------- */
+
+/* Arabic-Indic digits were clipping inside the counter cells */
+.ys-live-num {
+  display: block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* the month picker read as a white block on the dark gate */
+.ys-cal {
+  margin-top: 22px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ys-cal-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ys-cal-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.ys-cal-kicker {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ys-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.ys-cal-week {
+  padding: 4px 0;
+  font-size: 10px;
+  text-align: center;
+  color: rgba(209, 189, 198, 0.6);
+}
+
+.ys-cal-day {
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ys-cal-day.is-answer {
+  background: rgba(233, 164, 183, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(233, 164, 183, 0.4);
+}
+
+/* the tree only makes sense once the letter is open */
+.ys-tree {
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+
+.ys-tree.is-grown {
+  opacity: 1;
+}
+
+/* the badges shot is a close-up, keep it centred */
+.ys-shot--2 .ys-shot-frame img,
+.ys-band img {
+  object-position: 50% 42%;
+}
+
+/* the counter grid was overflowing its card on narrow phones */
+.ys-live {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.ys-live-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ys-live-cell {
+  min-width: 0;
+  padding-inline: 0;
+}
+
+.ys-live-num {
+  font-size: clamp(22px, 6.8vw, 32px);
+}
