@@ -482,3 +482,489 @@
   font-size: 22px;
   cursor: pointer;
 }
+
+/* ---------- polish pass: rhythm, Arabic type, tap targets ---------- */
+
+.ys-section {
+  padding-block: clamp(46px, 11vw, 74px);
+}
+
+.ys-h2 {
+  line-height: 1.62;
+  letter-spacing: 0;
+}
+
+.ys-lead,
+.ys-secret-q,
+.ys-cert-lines,
+.ys-paper-body {
+  letter-spacing: 0;
+  line-height: 1.95;
+}
+
+.ys-eyebrow,
+.ys-chapter,
+.ys-live-label,
+.ys-live-foot,
+.ys-until-foot,
+.ys-ticker,
+.ys-reason-hint,
+.ys-scratch-hint,
+.ys-gallery-hint,
+.ys-home-copy,
+.ys-home-steps,
+.ys-song-hint,
+.ys-cue {
+  letter-spacing: 0;
+  line-height: 1.95;
+}
+
+.ys-reason-hint,
+.ys-scratch-hint,
+.ys-gallery-hint {
+  font-size: 12px;
+  color: rgba(255, 246, 239, 0.68);
+}
+
+.ys-home-steps {
+  font-size: 11.5px;
+}
+
+.ys-sec-foot {
+  align-items: center;
+  gap: 12px;
+  padding-block: 18px 2px;
+}
+
+.ys-sec-mark,
+.ys-sec-slogan {
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+.ys-btn {
+  min-height: 48px;
+}
+
+.ys-choice {
+  min-height: 56px;
+}
+
+.ys-story .ys-section + .ys-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ys-reason-card {
+  height: 200px;
+}
+
+@media (max-width: 380px) {
+  .ys-h2 {
+    font-size: 22px;
+  }
+  .ys-reason-card {
+    height: 220px;
+  }
+}
+
+/* ---------- batch 3: the hidden things ---------- */
+
+.ys-luck {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px dashed rgba(232, 194, 122, 0.28);
+  text-align: center;
+}
+
+.ys-luck-head {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0;
+}
+
+.ys-luck-line {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.ys-badges {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+  text-align: center;
+}
+
+.ys-badges-head {
+  font-size: 12px;
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.ys-badges-row {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ys-medal {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 14px;
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.ys-medal.is-on {
+  border-color: rgba(232, 194, 122, 0.85);
+  color: var(--gold);
+  transform: scale(1.06);
+}
+
+.ys-badges-foot {
+  margin-top: 8px;
+  font-size: 11px;
+  color: rgba(255, 246, 239, 0.6);
+}
+
+.ys-voice {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(233, 164, 183, 0.3);
+  background: rgba(255, 255, 255, 0.035);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.ys-voice-head {
+  display: grid;
+  gap: 2px;
+}
+
+.ys-voice-kicker {
+  font-size: 10.5px;
+  color: var(--gold);
+}
+
+.ys-voice-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.ys-voice-btn {
+  grid-row: span 2;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(233, 164, 183, 0.5);
+  background: rgba(233, 164, 183, 0.14);
+  color: var(--fg);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.ys-voice.is-empty .ys-voice-btn {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ys-voice-hint {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  color: rgba(255, 246, 239, 0.6);
+}
+
+.ys-name,
+.ys-vault,
+.ys-shake,
+.ys-letters,
+.ys-gift2,
+.ys-msgimg {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ys-name-q,
+.ys-vault-title,
+.ys-shake-hint,
+.ys-letters-hint {
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.ys-name-row,
+.ys-vault-row {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.ys-name-input {
+  flex: 1 1 auto;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 15px;
+  text-align: start;
+}
+
+.ys-name-input::placeholder {
+  color: rgba(255, 246, 239, 0.4);
+}
+
+.ys-name-msg,
+.ys-shake-msg,
+.ys-letters-msg {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.95;
+  color: var(--rose);
+}
+
+.ys-shake .ys-btn {
+  margin-top: 10px;
+}
+
+.ys-letters-row {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ys-letter {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(232, 194, 122, 0.4);
+  background: rgba(232, 194, 122, 0.1);
+  color: var(--fg);
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ys-letters.is-wrong .ys-letters-row {
+  animation: ys-shake 0.4s ease both;
+}
+
+.ys-letters-word {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.ys-letters-word span.is-on {
+  color: var(--gold);
+}
+
+.ys-gift2 {
+  text-align: center;
+}
+
+.ys-gift2-box {
+  position: relative;
+  width: 108px;
+  height: 88px;
+  margin: 0 auto;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.ys-gift2-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 66px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #e9a4b7, #c9738d);
+}
+
+.ys-gift2-ribbon {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  bottom: 0;
+  width: 14px;
+  margin-left: -7px;
+  background: linear-gradient(180deg, #f6e2b6, #c19a5f);
+  border-radius: 3px;
+  z-index: 2;
+}
+
+.ys-gift2-lid {
+  position: absolute;
+  left: -7px;
+  right: -7px;
+  top: 18px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #f4c3d0, #d78ba3);
+  transition: transform 0.6s var(--ease), opacity 0.6s var(--ease);
+  z-index: 3;
+}
+
+.ys-gift2.is-open .ys-gift2-lid {
+  transform: translateY(-46px) rotate(-8deg);
+  opacity: 0.8;
+}
+
+.ys-gift2-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  color: rgba(255, 246, 239, 0.6);
+}
+
+.ys-gift2-in {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 194, 122, 0.35);
+  background: linear-gradient(160deg, rgba(255, 246, 236, 0.95), rgba(240, 220, 196, 0.92));
+  color: #4b2f38;
+  animation: ys-fade-up 0.4s var(--ease) both;
+}
+
+.ys-gift2-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  color: #7a2f45;
+}
+
+.ys-gift2-copy {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.ys-gift2-mark {
+  margin-top: 8px;
+  font-size: 11px;
+  color: rgba(75, 47, 56, 0.75);
+}
+
+.ys-vault.is-open {
+  border-color: rgba(232, 194, 122, 0.45);
+}
+
+.ys-vault-body {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.95;
+  color: var(--fg);
+}
+
+.ys-vault-mark {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.ys-msgimg-card {
+  padding: 20px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 194, 122, 0.4);
+  background: linear-gradient(160deg, #2b1a25, #1b1116);
+  text-align: center;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--fg);
+}
+
+.ys-msgimg .ys-btn {
+  margin-top: 12px;
+  width: 100%;
+}
+
+.ys-share {
+  margin-top: 16px;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+
+.ys-share-note {
+  font-size: 11px;
+  color: rgba(255, 246, 239, 0.65);
+}
+
+.ys-sign-live {
+  margin-top: 26px;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.ys-sign-word {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 40px;
+  color: var(--gold);
+  letter-spacing: 0;
+}
+
+.ys-sign-word i {
+  font-style: inherit;
+  opacity: 0;
+  display: inline-block;
+}
+
+.ys-sign-word i.is-on {
+  animation: ys-sign-in 0.42s var(--ease) forwards;
+}
+
+@keyframes ys-sign-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) rotate(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ys-sign-rule {
+  width: 120px;
+  height: 1px;
+  background: rgba(232, 194, 122, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ys-sign-word i {
+    opacity: 1;
+    animation: none;
+  }
+}
