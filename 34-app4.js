@@ -59,9 +59,9 @@ const CONFIG = {
   songSrc: "29-asset-song.mp3",
   whatsapp: "https://wa.me/201214790125",
   signature: "M.A.M",
-  slogan: "", // ← his slogan goes here, once he sends the wording
+  slogan: "#إنما-الانسان-اثر",
   wrongCode: [
-    "غلط يا هبلة، مش عارفة يوم ما تقابلنا؟ ده أنا هزعل عليكي",
+    "غلط يا هبلة، مش عارفة يوم ما تقابلنا؟ ده أنا هنكد عليكي",
     "طب مفيش عيد ميلاد؟",
   ],
 };
@@ -1372,10 +1372,9 @@ function SectionFoot({ note }) {
 function Gallery() {
   const [zoom, setZoom] = O.useState(null);
   return a.jsxs("div", {
-    className: "ys-gallery",
     children: [
       a.jsx("div", {
-        className: "ys-gallery-grid",
+        className: "ys-gallery",
         children: PHOTOS.map((photo, i) =>
           a.jsxs(
             "button",

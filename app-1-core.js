@@ -19,9 +19,9 @@ const CONFIG = {
   songSrc: "29-asset-song.mp3",
   whatsapp: "https://wa.me/201214790125",
   signature: "M.A.M",
-  slogan: "", // ← his slogan goes here, once he sends the wording
+  slogan: "#إنما-الانسان-اثر",
   wrongCode: [
-    "غلط يا هبلة، مش عارفة يوم ما تقابلنا؟ ده أنا هزعل عليكي",
+    "غلط يا هبلة، مش عارفة يوم ما تقابلنا؟ ده أنا هنكد عليكي",
     "طب مفيش عيد ميلاد؟",
   ],
 };
