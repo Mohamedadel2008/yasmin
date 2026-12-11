@@ -118,6 +118,7 @@ async function buildCard() {
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext("2d");
+  ctx.direction = "rtl";
 
   if (document.fonts && document.fonts.ready) {
     try {

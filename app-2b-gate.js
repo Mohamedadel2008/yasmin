@@ -337,7 +337,7 @@ function Dossier({ played, onPlay }) {
     "data-reveal": true,
     children: [
       a.jsx("span", { className: "ys-stamp", children: "سري للغاية" }),
-      a.jsx("p", { className: "ys-dossier-kicker", children: "ملف رقم ١٨ / ١١" }),
+      a.jsx("p", { className: "ys-dossier-kicker", dir: "ltr", children: "ملف رقم ١٨ / ١١" }),
       a.jsxs("h3", { className: "ys-dossier-title", children: ["المطلوبة: ", CONFIG.name] }),
       a.jsx("dl", {
         className: "ys-dossier-rows",

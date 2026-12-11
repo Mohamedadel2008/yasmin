@@ -315,3 +315,87 @@
     animation: none;
   }
 }
+
+/* ---------- fixes after the first live pass ---------- */
+
+/* Arabic-Indic digits were clipping inside the counter cells */
+.ys-live-num {
+  display: block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* the month picker read as a white block on the dark gate */
+.ys-cal {
+  margin-top: 22px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ys-cal-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ys-cal-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.ys-cal-kicker {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ys-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.ys-cal-week {
+  padding: 4px 0;
+  font-size: 10px;
+  text-align: center;
+  color: rgba(209, 189, 198, 0.6);
+}
+
+.ys-cal-day {
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ys-cal-day.is-answer {
+  background: rgba(233, 164, 183, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(233, 164, 183, 0.4);
+}
+
+/* the tree only makes sense once the letter is open */
+.ys-tree {
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+
+.ys-tree.is-grown {
+  opacity: 1;
+}
+
+/* the badges shot is a close-up, keep it centred */
+.ys-shot--2 .ys-shot-frame img,
+.ys-band img {
+  object-position: 50% 42%;
+}
