@@ -399,3 +399,24 @@
 .ys-band img {
   object-position: 50% 42%;
 }
+
+/* the counter grid was overflowing its card on narrow phones */
+.ys-live {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.ys-live-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ys-live-cell {
+  min-width: 0;
+  padding-inline: 0;
+}
+
+.ys-live-num {
+  font-size: clamp(22px, 6.8vw, 32px);
+}
