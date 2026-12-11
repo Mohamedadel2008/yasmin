@@ -1539,12 +1539,12 @@ async function buildCard() {
 
   ctx.fillStyle = "rgba(232,194,122,0.95)";
   ctx.font = "600 46px 'YS Cairo', sans-serif";
-  ctx.fillText(`عيد ميلاد ${CONFIG.birthdayLabel}`, W / 2, 1000);
+  ctx.fillText("عيد ميلاد ٢٧ يناير", W / 2, 1000);
 
   const e = elapsedSince(Date.now());
   ctx.fillStyle = "rgba(255,246,239,0.82)";
   ctx.font = "500 34px 'YS Cairo', sans-serif";
-  ctx.fillText(`بقالنا ${toAr(e.days)} يوم مع بعض`, W / 2, 1090);
+  ctx.fillText(`بقالنا \u2066${toAr(e.days)}\u2069 يوم مع بعض`, W / 2, 1090);
 
   ctx.strokeStyle = "rgba(255,255,255,0.22)";
   ctx.lineWidth = 1;
