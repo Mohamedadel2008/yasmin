@@ -1,0 +1,29 @@
+ .ys{--fg:#fff6ef;--muted:#d6c3cc;--gold:#e8c27a;--gold-soft:#f6e2b6;--rose:#f28aa6;--line-gold:rgba(232,194,122,0.26);}
+.ys .ys-ambience,.ys .ys-section--dark{background:radial-gradient(130% 72% at 50% -8%,rgba(186,92,116,0.62),transparent 60%),radial-gradient(95% 62% at 86% 106%,rgba(126,62,84,0.5),transparent 62%),radial-gradient(72% 52% at 4% 58%,rgba(104,50,70,0.42),transparent 70%),linear-gradient(180deg,#301d29 0%,#241620 54%,#1a1019 100%);}
+.ys .ys-intro{background:radial-gradient(130% 72% at 50% -8%,rgba(186,92,116,0.62),transparent 60%),radial-gradient(95% 62% at 86% 106%,rgba(126,62,84,0.5),transparent 62%),linear-gradient(180deg,#301d29 0%,#241620 54%,#1a1019 100%);}
+.ys .ys-finale{background:radial-gradient(circle at 50% 22%,rgba(186,92,116,0.24),transparent 62%);}
+.ys .ys-btn--primary{background:linear-gradient(180deg,#fff8f1,#f6e6da);color:#3d1a26;box-shadow:0 16px 38px rgba(0,0,0,0.42),inset 0 1px rgba(255,255,255,0.9);}
+.ys .ys-btn--primary:active{background:linear-gradient(180deg,#f6e6da,#efd9c9);}
+.ys .ys-song-btn{background:linear-gradient(180deg,#fff8f1,#f6e6da);color:#3d1a26;box-shadow:0 10px 24px rgba(0,0,0,0.38);}
+.ys .ys-petals i{width:auto;height:auto;border-radius:0;background:none;color:var(--rose);font-size:11px;line-height:1;text-shadow:0 0 10px rgba(242,138,166,0.5);opacity:0;}
+.ys .ys-petals i::before{content:"\2665";}
+.ys .ys-petals--gold i{background:none;color:var(--gold);text-shadow:0 0 10px rgba(232,194,122,0.45);opacity:0;}
+.ys .ys-hero{display:flex;flex-direction:column;align-items:center;padding-top:clamp(58px,15vw,104px);}
+.ys .ys-hero .ys-open-kicker{order:0;}
+.ys .ys-hero .ys-hero-photo{order:1;}
+.ys .ys-hero .ys-hero-title{order:2;}
+.ys .ys-hero .ys-hero-sub{order:3;}
+.ys .ys-hero .ys-marks{order:4;}
+.ys .ys-hero .ys-live{order:5;}
+.ys .ys-hero>*:not(.ys-open-kicker):not(.ys-hero-photo):not(.ys-hero-title):not(.ys-hero-sub):not(.ys-marks):not(.ys-live){order:6;}
+.ys .ys-hero-photo{width:auto;margin:0 auto;}
+.ys .ys-hero-photo-frame{display:block;width:110px;height:110px;border:0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(232,194,122,0.55),0 0 0 7px rgba(255,246,239,0.045),0 18px 40px rgba(0,0,0,0.5);}
+.ys .ys-hero-photo-frame img{width:110px;height:110px;aspect-ratio:1 / 1;object-fit:cover;object-position:62% 26%;animation:none;transform:none;}
+.ys .ys-hero-photo-badge{display:none;}
+.ys .ys-hero-title::before{content:"Happy Birthday";display:block;margin-bottom:4px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:27px;line-height:1.2;letter-spacing:0.01em;color:var(--gold-soft);}
+.ys .ys-hero-title{margin-top:26px;font-size:clamp(30px,8.4vw,40px);line-height:1.35;font-weight:800;}
+.ys .ys-hero-sub{margin-top:10px;font-size:14px;line-height:1.9;color:var(--muted);}
+.ys .ys-hero .ys-marks{margin-top:26px;align-items:center;}
+.ys .ys-hero .ys-mark-num{font-size:clamp(30px,8vw,38px);color:var(--gold-soft);background:none;-webkit-text-fill-color:currentColor;filter:none;}
+.ys .ys-hero .ys-mark-label{font-size:10.5px;letter-spacing:0.06em;color:rgba(232,194,122,0.85);}
+.ys .ys-hero .ys-mark-heart{margin-top:6px;font-size:16px;color:var(--rose);}
