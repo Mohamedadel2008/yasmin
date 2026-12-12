@@ -812,20 +812,47 @@
 }
 
 .ys .ys-pager-btn--next {
-  margin-inline-start: auto;
   border-color: rgba(232, 194, 122, 0.5);
   background: rgba(232, 194, 122, 0.12);
   color: var(--gold);
 }
 
+/* back is the quiet one, parked on the left */
+.ys .ys-pager-btn--prev {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: rgba(209, 189, 198, 0.72);
+  font-weight: 600;
+}
+
 .ys .ys-pager-btn:disabled {
-  opacity: 0.3;
+  opacity: 0.28;
+}
+
+.ys .ys-pager-arrow {
+  display: inline-block;
+  font-size: 15px;
+  line-height: 1;
+  transform: none;
 }
 
 .ys .ys-pager-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-inline: auto;
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
+}
+
+.ys .ys-pager-count > span:first-child {
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.ys .ys-pager-slash {
+  opacity: 0.5;
 }
 
 /* ---------- time of day ---------- */
