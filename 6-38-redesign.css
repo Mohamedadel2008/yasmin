@@ -749,43 +749,59 @@
   padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 }
 
-.ys .ys-story[data-page="0"] > section:nth-of-type(1),
-.ys .ys-story[data-page="1"] > section:nth-of-type(2),
-.ys .ys-story[data-page="2"] > section:nth-of-type(3),
-.ys .ys-story[data-page="3"] > section:nth-of-type(4),
-.ys .ys-story[data-page="4"] > section:nth-of-type(5),
-.ys .ys-story[data-page="5"] > section:nth-of-type(6),
-.ys .ys-story[data-page="6"] > section:nth-of-type(7),
-.ys .ys-story[data-page="7"] > section:nth-of-type(8),
-.ys .ys-story[data-page="8"] > section:nth-of-type(9),
-.ys .ys-story[data-page="9"] > section:nth-of-type(10),
-.ys .ys-story[data-page="10"] > section:nth-of-type(11),
-.ys .ys-story[data-page="11"] > section:nth-of-type(12),
-.ys .ys-story[data-page="12"] > section:nth-of-type(13),
-.ys .ys-story[data-page="13"] > section:nth-of-type(14) {
+.ys.ys-story[data-page="0"] > section:nth-of-type(1),
+.ys.ys-story[data-page="1"] > section:nth-of-type(2),
+.ys.ys-story[data-page="2"] > section:nth-of-type(3),
+.ys.ys-story[data-page="3"] > section:nth-of-type(4),
+.ys.ys-story[data-page="4"] > section:nth-of-type(5),
+.ys.ys-story[data-page="5"] > section:nth-of-type(6),
+.ys.ys-story[data-page="6"] > section:nth-of-type(7),
+.ys.ys-story[data-page="7"] > section:nth-of-type(8),
+.ys.ys-story[data-page="8"] > section:nth-of-type(9),
+.ys.ys-story[data-page="9"] > section:nth-of-type(10),
+.ys.ys-story[data-page="10"] > section:nth-of-type(11),
+.ys.ys-story[data-page="11"] > section:nth-of-type(12),
+.ys.ys-story[data-page="12"] > section:nth-of-type(13),
+.ys.ys-story[data-page="13"] > section:nth-of-type(14),
+.ys.ys-story[data-page="14"] > section:nth-of-type(15),
+.ys.ys-story[data-page="15"] > section:nth-of-type(16),
+.ys.ys-story[data-page="16"] > section:nth-of-type(17),
+.ys.ys-story[data-page="17"] > section:nth-of-type(18),
+.ys.ys-story[data-page="18"] > section:nth-of-type(19),
+.ys.ys-story[data-page="19"] > section:nth-of-type(20),
+.ys.ys-story[data-page="20"] > section:nth-of-type(21),
+.ys.ys-story[data-page="21"] > section:nth-of-type(22),
+.ys.ys-story[data-page="22"] > section:nth-of-type(23),
+.ys.ys-story[data-page="23"] > section:nth-of-type(24),
+.ys.ys-story[data-page="24"] > section:nth-of-type(25),
+.ys.ys-story[data-page="25"] > section:nth-of-type(26),
+.ys.ys-story[data-page="26"] > section:nth-of-type(27),
+.ys.ys-story[data-page="27"] > section:nth-of-type(28),
+.ys.ys-story[data-page="28"] > section:nth-of-type(29),
+.ys.ys-story[data-page="29"] > section:nth-of-type(30) {
   display: block;
 }
 
+/* ---------- paging: a thin arrow on each side, small counter ---------- */
+
+/* the photo bands sat between chapters and stacked on every page, so they go */
+.ys.ys-story > .ys-band {
+  display: none;
+}
+
 .ys .ys-pager {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 70;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(180deg, rgba(23, 14, 21, 0) 0%, rgba(23, 14, 21, 0.94) 34%, rgba(23, 14, 21, 0.99) 100%);
+  display: contents;
 }
 
 .ys .ys-pager-track {
   position: fixed;
   top: 0;
-  inset-inline: 0;
+  left: 0;
+  right: 0;
   z-index: 80;
   display: block;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.1);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .ys .ys-pager-fill {
@@ -795,35 +811,162 @@
   transition: width 0.35s var(--ease);
 }
 
-.ys .ys-pager-btn {
-  display: inline-flex;
+.ys .ys-pager-arrow {
+  position: fixed;
+  top: 50%;
+  z-index: 75;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 92px;
+  margin-top: -46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(232, 194, 122, 0.6);
+  opacity: 0.5;
+  transition: opacity 0.25s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ys .ys-pager-arrow svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+
+.ys .ys-pager-arrow--prev {
+  left: 0;
+}
+
+.ys .ys-pager-arrow--next {
+  right: 0;
+}
+
+.ys .ys-pager-arrow:disabled {
+  opacity: 0.1;
+}
+
+.ys .ys-pager-arrow[aria-disabled="true"] {
+  opacity: 0.14;
+  color: rgba(209, 189, 198, 0.9);
+}
+
+.ys .ys-pager-arrow:active {
+  opacity: 0.95;
+}
+
+.ys .ys-pager-foot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(13px + env(safe-area-inset-bottom, 0px));
+  z-index: 76;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  gap: 6px;
+  pointer-events: none;
+}
+
+.ys .ys-pager-hint {
+  margin: 0;
+  padding: 5px 13px;
+  border: 1px solid rgba(232, 194, 122, 0.18);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--fg);
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.ys .ys-pager-btn--next {
-  margin-inline-start: auto;
-  border-color: rgba(232, 194, 122, 0.5);
-  background: rgba(232, 194, 122, 0.12);
-  color: var(--gold);
-}
-
-.ys .ys-pager-btn:disabled {
-  opacity: 0.3;
+  background: rgba(23, 14, 21, 0.74);
+  color: rgba(232, 194, 122, 0.86);
+  font-size: 11.5px;
+  line-height: 1.6;
 }
 
 .ys .ys-pager-count {
-  font-size: 12.5px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
+  color: rgba(209, 189, 198, 0.45);
+}
+
+.ys .ys-pager-count > span:first-child {
+  font-weight: 700;
+  color: rgba(240, 226, 232, 0.82);
+}
+
+.ys .ys-pager-slash {
+  opacity: 0.45;
+}
+
+/* a page built around a single interaction gets room and sits centred */
+.ys .ys-solo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-height: 64svh;
+}
+
+/* ---------- time of day ---------- */
+
+.ys.ys-story[data-day="morning"] .ys-ambience {
+  background:
+    radial-gradient(ellipse at 22% 0%, rgba(232, 194, 122, 0.26), transparent 55%),
+    radial-gradient(ellipse at 82% 96%, rgba(233, 164, 183, 0.2), transparent 62%),
+    var(--bg);
+}
+
+.ys.ys-story[data-day="day"] .ys-ambience {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(233, 164, 183, 0.2), transparent 60%),
+    radial-gradient(ellipse at 12% 92%, rgba(101, 53, 73, 0.3), transparent 58%),
+    var(--bg);
+}
+
+.ys.ys-story[data-day="evening"] .ys-ambience {
+  background:
+    radial-gradient(ellipse at 74% 4%, rgba(206, 122, 96, 0.26), transparent 58%),
+    radial-gradient(ellipse at 20% 96%, rgba(120, 56, 80, 0.34), transparent 60%),
+    var(--bg);
+}
+
+.ys.ys-story[data-day="night"] .ys-ambience {
+  background:
+    radial-gradient(ellipse at 50% 24%, rgba(84, 60, 122, 0.34), transparent 64%),
+    radial-gradient(ellipse at 84% 92%, rgba(120, 56, 80, 0.26), transparent 60%),
+    var(--bg);
+}
+
+/* ---------- reminder + next birthday ---------- */
+
+.ys .ys-reminder {
+  margin-top: 18px;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.ys .ys-reminder-note {
+  font-size: 12.5px;
   color: var(--muted);
+}
+
+.ys .ys-next-birthday {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.ys .ys-next-num {
+  font-family: var(--sans);
+  font-weight: 900;
+  font-size: 17px;
+  color: var(--gold);
+}
+
+.ys .ys-vault--third {
+  margin-top: 26px;
 }
