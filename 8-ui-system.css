@@ -88,7 +88,7 @@
 
 .ys .ys-hero-photo {
   margin: 0;
-  aspect-ratio: 4 / 4.6;
+  aspect-ratio: 4 / 3.6;
   border-radius: 0 0 var(--r-3) var(--r-3);
   overflow: hidden;
   box-shadow: none;
@@ -138,18 +138,19 @@
   color: rgba(231, 154, 176, 0.9);
 }
 
-.ys .ys-hero-title {
-  margin-top: var(--s-6);
+.ys.ys-story .ys-hero-title {
+  margin-top: var(--s-5);
   text-align: start;
 }
 
-.ys .ys-hero-sub {
+.ys.ys-story .ys-hero-sub {
   margin-top: var(--s-3);
   max-width: none;
   text-align: start;
 }
 
 .ys .ys-luck {
+  display: none;
   margin-top: var(--s-6);
   padding-top: var(--s-4);
   border-top: var(--line-soft);
@@ -191,8 +192,8 @@
   background: linear-gradient(90deg, rgba(232, 194, 122, 0.34), rgba(232, 194, 122, 0));
 }
 
-.ys .ys-h2,
-.ys .ys-lead {
+.ys.ys-story .ys-h2,
+.ys.ys-story .ys-lead {
   text-align: start;
 }
 
