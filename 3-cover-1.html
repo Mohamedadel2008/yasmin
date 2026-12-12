@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cover — paper and ink</title>
+<style>
+  @font-face {
+    font-family: "Naskh";
+    src: url("https://mohamedadel2008.github.io/yasmin/1-naskh-bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Naskh";
+    src: url("https://mohamedadel2008.github.io/yasmin/2-naskh-reg.woff2") format("woff2");
+    font-weight: 400;
+    font-display: block;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    width: 390px;
+    height: 844px;
+    overflow: hidden;
+    background: #efe4d4;
+    color: #2a1c15;
+    font-family: "Naskh", serif;
+    position: relative;
+  }
+  /* paper grain: two soft noise layers, no image */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(rgba(120, 92, 66, 0.16) 1px, transparent 1px),
+      radial-gradient(rgba(120, 92, 66, 0.1) 1px, transparent 1px);
+    background-size: 5px 5px, 7px 7px;
+    background-position: 0 0, 3px 4px;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 60%);
+    pointer-events: none;
+  }
+  .sheet {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 34px 30px 30px;
+    display: flex;
+    flex-direction: column;
+  }
+  .hand {
+    font-size: 15px;
+    letter-spacing: 0;
+    color: #7c5a45;
+    border-bottom: 1px solid rgba(42, 28, 21, 0.18);
+    padding-bottom: 10px;
+  }
+  .print {
+    margin: 26px auto 0;
+    width: 232px;
+    background: #fffdf8;
+    padding: 7px 7px 26px;
+    transform: rotate(-2.4deg);
+    box-shadow: 0 12px 22px rgba(42, 28, 21, 0.22);
+    position: relative;
+  }
+  .print img {
+    display: block;
+    width: 100%;
+    height: 158px;
+    object-fit: cover;
+    filter: saturate(0.82) contrast(1.04);
+  }
+  .print figcaption {
+    position: absolute;
+    inset-inline-start: 10px;
+    bottom: 6px;
+    font-size: 11px;
+    color: #8a6a52;
+  }
+  h1 {
+    margin-top: 30px;
+    font-size: 41px;
+    font-weight: 700;
+    line-height: 1.42;
+    letter-spacing: 0;
+  }
+  .rule {
+    margin-top: 18px;
+    height: 3px;
+    border-top: 1px solid rgba(42, 28, 21, 0.5);
+    border-bottom: 1px solid rgba(42, 28, 21, 0.22);
+  }
+  .sub {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.85;
+    color: #4a3529;
+    max-width: 24ch;
+  }
+  .postmark {
+    position: absolute;
+    inset-inline-end: 26px;
+    bottom: 54px;
+    width: 104px;
+    height: 104px;
+    border: 1.6px dashed rgba(122, 74, 58, 0.65);
+    border-radius: 50%;
+    transform: rotate(-9deg);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: rgba(122, 74, 58, 0.85);
+    font-size: 10.5px;
+    line-height: 1.5;
+    padding: 0 14px;
+  }
+  .postmark b { display: block; font-size: 13px; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <p class="hand">وصلتلك حاجة</p>
+    <figure class="print">
+      <img src="https://mohamedadel2008.github.io/yasmin/21-23-asset-01-hero.webp" alt="">
+      <figcaption>٢٧ · ٠١</figcaption>
+    </figure>
+    <h1>كل سنة وانتي<br>طيبة يا سوني.</h1>
+    <div class="rule"></div>
+    <p class="sub">النهارده ٢٧ يناير ٢٠٢٧، وده يومك انتي.</p>
+    <div class="postmark">
+      <span><b>٢٧ يناير ٢٠٢٧</b>القاهرة</span>
+    </div>
+  </div>
+</body>
+</html>
