@@ -1,0 +1,305 @@
+/* =========================================================
+   ui-system.css — the same palette, a rebuilt interface.
+   Tokens first, then the six page templates. Nothing here
+   invents a colour: plum, gold, cream and the pink accent
+   come from the page itself.
+   ========================================================= */
+
+.ys {
+  /* type */
+  --t-1: 11px;
+  --t-2: 12.5px;
+  --t-3: 14px;
+  --t-4: 16.5px;
+  --t-5: 20px;
+  --t-6: 26px;
+  --t-7: 34px;
+  --t-8: 46px;
+  --lh-tight: 1.16;
+  --lh-snug: 1.38;
+  --lh-body: 1.95;
+  --w-body: 400;
+  --w-mid: 600;
+  --w-bold: 800;
+  --w-black: 900;
+
+  /* space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  /* shape */
+  --r-1: 10px;
+  --r-2: 16px;
+  --r-3: 22px;
+  --r-pill: 999px;
+  --line-gold: 1px solid rgba(232, 194, 122, 0.16);
+  --line-soft: 1px solid rgba(255, 255, 255, 0.07);
+  --surface: rgba(255, 255, 255, 0.035);
+  --shadow-1: 0 14px 34px rgba(0, 0, 0, 0.3);
+
+  /* motion: one curve for everything */
+  --ui-ease: cubic-bezier(0.22, 0.8, 0.28, 1);
+  --ui-fast: 140ms;
+  --ui-base: 220ms;
+  --ui-slow: 340ms;
+}
+
+/* ---------- type scale ---------- */
+
+.ys .ys-hero-title,
+.ys .ys-h2 {
+  font-weight: var(--w-black);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.ys .ys-hero-title {
+  font-size: var(--t-8);
+  line-height: var(--lh-tight);
+}
+
+.ys .ys-h2 {
+  font-size: var(--t-7);
+  line-height: 1.22;
+}
+
+.ys .ys-lead,
+.ys .ys-hero-sub {
+  font-size: var(--t-4);
+  line-height: var(--lh-body);
+  color: rgba(247, 233, 225, 0.76);
+  text-wrap: pretty;
+}
+
+.ys .ys-chapter {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-bottom: var(--s-5);
+  font-size: var(--t-1);
+  letter-spacing: 0.14em;
+  color: rgba(232, 194, 122, 0.72);
+}
+
+.ys .ys-chapter-rule {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(232, 194, 122, 0.3), rgba(232, 194, 122, 0));
+}
+
+/* ---------- one action, one surface ---------- */
+
+.ys .ys-btn {
+  min-height: 52px;
+  padding: 0 var(--s-5);
+  border-radius: var(--r-pill);
+  font-size: var(--t-4);
+  font-weight: var(--w-bold);
+  transition: transform var(--ui-fast) var(--ui-ease), background var(--ui-fast) var(--ui-ease),
+    border-color var(--ui-fast) var(--ui-ease);
+}
+
+.ys .ys-btn:active {
+  transform: scale(0.972);
+}
+
+.ys .ys-name-input,
+.ys .ys-input {
+  min-height: 52px;
+  border-radius: var(--r-2);
+  border: var(--line-gold);
+  background: rgba(0, 0, 0, 0.22);
+  font-size: var(--t-4);
+}
+
+.ys .ys-name-row,
+.ys .ys-vault-row {
+  display: flex;
+  gap: var(--s-2);
+  align-items: stretch;
+}
+
+/* ---------- template: the cover ---------- */
+
+.ys .ys-hero {
+  padding-top: var(--s-5);
+}
+
+.ys .ys-open-kicker {
+  font-size: var(--t-2);
+  letter-spacing: 0.16em;
+  color: rgba(232, 194, 122, 0.8);
+  margin-bottom: var(--s-4);
+}
+
+.ys .ys-hero-photo {
+  border-radius: var(--r-3);
+  overflow: hidden;
+  box-shadow: var(--shadow-1);
+}
+
+.ys .ys-hero-title {
+  margin-top: var(--s-6);
+}
+
+.ys .ys-hero-sub {
+  margin-top: var(--s-3);
+  max-width: 26ch;
+  margin-inline: auto;
+}
+
+/* the numbers stop competing with the headline: one quiet row, one rule */
+.ys .ys-marks--hero {
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: var(--line-soft);
+  opacity: 0.9;
+}
+
+.ys .ys-mark-num {
+  font-size: var(--t-6);
+  font-weight: var(--w-black);
+}
+
+.ys .ys-mark-label {
+  font-size: var(--t-1);
+  letter-spacing: 0.1em;
+  color: rgba(247, 233, 225, 0.55);
+}
+
+.ys .ys-luck {
+  margin-top: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: var(--line-soft);
+  font-size: var(--t-3);
+  line-height: var(--lh-snug);
+  color: rgba(247, 233, 225, 0.66);
+}
+
+.ys .ys-live {
+  margin-top: var(--s-5);
+  font-size: var(--t-2);
+}
+
+.ys .ys-live-num {
+  font-size: var(--t-5);
+  font-weight: var(--w-black);
+}
+
+/* ---------- template: a story page ---------- */
+
+.ys .ys-section {
+  padding-inline: var(--s-5);
+}
+
+.ys .ys-h2 + .ys-lead {
+  margin-top: var(--s-3);
+}
+
+.ys .ys-lead + * {
+  margin-top: var(--s-6);
+}
+
+/* ---------- template: a card page ---------- */
+
+.ys .ys-quiz,
+.ys .ys-secret,
+.ys .ys-cert,
+.ys .ys-gift2-in,
+.ys .ys-dossier {
+  border: var(--line-gold);
+  border-radius: var(--r-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  padding: var(--s-5);
+}
+
+.ys .ys-choice {
+  min-height: 56px;
+  border-radius: var(--r-2);
+  border: var(--line-soft);
+  font-size: var(--t-4);
+  transition: transform var(--ui-fast) var(--ui-ease), background var(--ui-fast) var(--ui-ease);
+}
+
+.ys .ys-choice:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+/* ---------- template: an interaction page ---------- */
+
+.ys .ys-scratch {
+  border-radius: var(--r-3);
+  border: var(--line-gold);
+  box-shadow: var(--shadow-1);
+}
+
+.ys .ys-scratch-msg {
+  font-size: var(--t-4);
+  line-height: var(--lh-body);
+  font-weight: var(--w-mid);
+}
+
+.ys .ys-scratch-hint,
+.ys .ys-letters-hint,
+.ys .ys-voice-hint,
+.ys .ys-name-q,
+.ys .ys-gift2-hint,
+.ys .ys-shake-hint {
+  font-size: var(--t-2);
+  line-height: var(--lh-snug);
+  color: rgba(247, 233, 225, 0.6);
+}
+
+.ys .ys-name-q {
+  font-size: var(--t-4);
+  color: rgba(247, 233, 225, 0.8);
+  margin-bottom: var(--s-4);
+}
+
+.ys .ys-name-msg--solo {
+  font-size: var(--t-5);
+  line-height: 1.85;
+  font-weight: var(--w-mid);
+}
+
+.ys .ys-letter {
+  border-radius: var(--r-2);
+  font-size: var(--t-6);
+  font-weight: var(--w-black);
+}
+
+.ys .ys-letters-slot {
+  border-radius: var(--r-1);
+}
+
+/* ---------- template: the gate ---------- */
+
+.ys-gate .ys-btn,
+.ys .ys-lock {
+  border-radius: var(--r-2);
+}
+
+/* ---------- template: the last page ---------- */
+
+.ys .ys-finale {
+  padding-inline: var(--s-5);
+}
+
+.ys .ys-badge {
+  border-radius: var(--r-1);
+}
+
+/* ---------- progress, quiet and legible ---------- */
+
+.ys .ys-pager-arrow svg {
+  width: 18px;
+  height: 18px;
+}
