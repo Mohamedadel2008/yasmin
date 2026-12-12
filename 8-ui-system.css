@@ -88,6 +88,7 @@
 
 .ys .ys-hero-photo {
   margin: 0;
+  aspect-ratio: 4 / 4.6;
   border-radius: 0 0 var(--r-3) var(--r-3);
   overflow: hidden;
   box-shadow: none;
@@ -96,13 +97,21 @@
 .ys .ys-hero-photo img {
   display: block;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* the plate already carries the date, so the corner badge goes */
+.ys .ys-hero-photo-badge {
+  display: none;
 }
 
 /* the plate: the headline group lifts onto the photo edge */
 .ys .ys-hero .ys-marks--hero {
   position: relative;
   z-index: 2;
-  margin: -34px var(--s-4) 0;
+  margin: -26px var(--s-4) 0;
   padding: var(--s-4) var(--s-4) var(--s-3);
   border: var(--line-gold);
   border-radius: var(--r-3);
