@@ -1,29 +1,24 @@
 /* =========================================================
-   ui-system.css — the same palette, a rebuilt interface.
-   Tokens first, then the six page templates. Nothing here
-   invents a colour: plum, gold, cream and the pink accent
-   come from the page itself.
+   ui-system.css v2 — same palette, rebuilt interface.
+   Flat surfaces, one hairline, one accent, one motion curve.
    ========================================================= */
 
 .ys {
-  /* type */
   --t-1: 11px;
-  --t-2: 12.5px;
-  --t-3: 14px;
-  --t-4: 16.5px;
-  --t-5: 20px;
-  --t-6: 26px;
-  --t-7: 34px;
-  --t-8: 46px;
-  --lh-tight: 1.16;
-  --lh-snug: 1.38;
+  --t-2: 13px;
+  --t-3: 15px;
+  --t-4: 17px;
+  --t-5: 21px;
+  --t-6: 27px;
+  --t-7: 36px;
+  --t-8: 50px;
+  --lh-tight: 1.12;
+  --lh-snug: 1.4;
   --lh-body: 1.95;
   --w-body: 400;
   --w-mid: 600;
   --w-bold: 800;
   --w-black: 900;
-
-  /* space */
   --s-1: 4px;
   --s-2: 8px;
   --s-3: 12px;
@@ -31,50 +26,144 @@
   --s-5: 24px;
   --s-6: 32px;
   --s-7: 48px;
-  --s-8: 64px;
-
-  /* shape */
   --r-1: 10px;
   --r-2: 16px;
-  --r-3: 22px;
+  --r-3: 24px;
   --r-pill: 999px;
-  --line-gold: 1px solid rgba(232, 194, 122, 0.16);
-  --line-soft: 1px solid rgba(255, 255, 255, 0.07);
-  --surface: rgba(255, 255, 255, 0.035);
-  --shadow-1: 0 14px 34px rgba(0, 0, 0, 0.3);
-
-  /* motion: one curve for everything */
+  --line-gold: 1px solid rgba(232, 194, 122, 0.22);
+  --line-soft: 1px solid rgba(255, 255, 255, 0.08);
+  --surface: rgba(255, 255, 255, 0.04);
   --ui-ease: cubic-bezier(0.22, 0.8, 0.28, 1);
   --ui-fast: 140ms;
-  --ui-base: 220ms;
-  --ui-slow: 340ms;
 }
 
-/* ---------- type scale ---------- */
+/* ---------- type ---------- */
 
 .ys .ys-hero-title,
 .ys .ys-h2 {
   font-weight: var(--w-black);
-  letter-spacing: -0.005em;
   text-wrap: balance;
 }
 
 .ys .ys-hero-title {
   font-size: var(--t-8);
   line-height: var(--lh-tight);
+  letter-spacing: -0.015em;
 }
 
 .ys .ys-h2 {
   font-size: var(--t-7);
-  line-height: 1.22;
+  line-height: 1.2;
 }
 
 .ys .ys-lead,
 .ys .ys-hero-sub {
-  font-size: var(--t-4);
+  font-size: var(--t-3);
   line-height: var(--lh-body);
-  color: rgba(247, 233, 225, 0.76);
-  text-wrap: pretty;
+  color: rgba(247, 233, 225, 0.72);
+}
+
+/* ---------- the cover: photo runs to the edges, the words sit in a plate ---------- */
+
+.ys .ys-hero {
+  padding-inline: 0;
+  padding-top: 0;
+}
+
+.ys .ys-hero .ys-open-kicker,
+.ys .ys-hero .ys-marks--hero,
+.ys .ys-hero .ys-hero-title,
+.ys .ys-hero .ys-hero-sub,
+.ys .ys-hero .ys-luck,
+.ys .ys-hero .ys-live {
+  padding-inline: var(--s-5);
+}
+
+.ys .ys-open-kicker {
+  margin: var(--s-4) 0 var(--s-3);
+  font-size: var(--t-1);
+  letter-spacing: 0.18em;
+  color: rgba(232, 194, 122, 0.85);
+}
+
+.ys .ys-hero-photo {
+  margin: 0;
+  border-radius: 0 0 var(--r-3) var(--r-3);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.ys .ys-hero-photo img {
+  display: block;
+  width: 100%;
+}
+
+/* the plate: the headline group lifts onto the photo edge */
+.ys .ys-hero .ys-marks--hero {
+  position: relative;
+  z-index: 2;
+  margin: -34px var(--s-4) 0;
+  padding: var(--s-4) var(--s-4) var(--s-3);
+  border: var(--line-gold);
+  border-radius: var(--r-3);
+  background: #241521;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.ys .ys-mark-num {
+  font-size: var(--t-5);
+  font-weight: var(--w-black);
+  line-height: 1;
+}
+
+.ys .ys-mark-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: rgba(247, 233, 225, 0.5);
+}
+
+.ys .ys-mark-heart {
+  color: rgba(231, 154, 176, 0.9);
+}
+
+.ys .ys-hero-title {
+  margin-top: var(--s-6);
+  text-align: start;
+}
+
+.ys .ys-hero-sub {
+  margin-top: var(--s-3);
+  max-width: none;
+  text-align: start;
+}
+
+.ys .ys-luck {
+  margin-top: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: var(--line-soft);
+  font-size: var(--t-2);
+  line-height: var(--lh-snug);
+  color: rgba(247, 233, 225, 0.6);
+}
+
+.ys .ys-live {
+  margin-top: var(--s-5);
+  font-size: var(--t-1);
+  letter-spacing: 0.06em;
+}
+
+.ys .ys-live-num {
+  font-size: var(--t-5);
+  font-weight: var(--w-black);
+}
+
+/* ---------- a story page: start-aligned, one rule down the edge ---------- */
+
+.ys .ys-section {
+  padding-inline: var(--s-5);
 }
 
 .ys .ys-chapter {
@@ -83,120 +172,19 @@
   gap: var(--s-3);
   margin-bottom: var(--s-5);
   font-size: var(--t-1);
-  letter-spacing: 0.14em;
-  color: rgba(232, 194, 122, 0.72);
+  letter-spacing: 0.16em;
+  color: rgba(232, 194, 122, 0.78);
 }
 
 .ys .ys-chapter-rule {
   flex: 1 1 auto;
   height: 1px;
-  background: linear-gradient(90deg, rgba(232, 194, 122, 0.3), rgba(232, 194, 122, 0));
+  background: linear-gradient(90deg, rgba(232, 194, 122, 0.34), rgba(232, 194, 122, 0));
 }
 
-/* ---------- one action, one surface ---------- */
-
-.ys .ys-btn {
-  min-height: 52px;
-  padding: 0 var(--s-5);
-  border-radius: var(--r-pill);
-  font-size: var(--t-4);
-  font-weight: var(--w-bold);
-  transition: transform var(--ui-fast) var(--ui-ease), background var(--ui-fast) var(--ui-ease),
-    border-color var(--ui-fast) var(--ui-ease);
-}
-
-.ys .ys-btn:active {
-  transform: scale(0.972);
-}
-
-.ys .ys-name-input,
-.ys .ys-input {
-  min-height: 52px;
-  border-radius: var(--r-2);
-  border: var(--line-gold);
-  background: rgba(0, 0, 0, 0.22);
-  font-size: var(--t-4);
-}
-
-.ys .ys-name-row,
-.ys .ys-vault-row {
-  display: flex;
-  gap: var(--s-2);
-  align-items: stretch;
-}
-
-/* ---------- template: the cover ---------- */
-
-.ys .ys-hero {
-  padding-top: var(--s-5);
-}
-
-.ys .ys-open-kicker {
-  font-size: var(--t-2);
-  letter-spacing: 0.16em;
-  color: rgba(232, 194, 122, 0.8);
-  margin-bottom: var(--s-4);
-}
-
-.ys .ys-hero-photo {
-  border-radius: var(--r-3);
-  overflow: hidden;
-  box-shadow: var(--shadow-1);
-}
-
-.ys .ys-hero-title {
-  margin-top: var(--s-6);
-}
-
-.ys .ys-hero-sub {
-  margin-top: var(--s-3);
-  max-width: 26ch;
-  margin-inline: auto;
-}
-
-/* the numbers stop competing with the headline: one quiet row, one rule */
-.ys .ys-marks--hero {
-  gap: var(--s-4);
-  margin-top: var(--s-6);
-  padding-top: var(--s-4);
-  border-top: var(--line-soft);
-  opacity: 0.9;
-}
-
-.ys .ys-mark-num {
-  font-size: var(--t-6);
-  font-weight: var(--w-black);
-}
-
-.ys .ys-mark-label {
-  font-size: var(--t-1);
-  letter-spacing: 0.1em;
-  color: rgba(247, 233, 225, 0.55);
-}
-
-.ys .ys-luck {
-  margin-top: var(--s-6);
-  padding-top: var(--s-4);
-  border-top: var(--line-soft);
-  font-size: var(--t-3);
-  line-height: var(--lh-snug);
-  color: rgba(247, 233, 225, 0.66);
-}
-
-.ys .ys-live {
-  margin-top: var(--s-5);
-  font-size: var(--t-2);
-}
-
-.ys .ys-live-num {
-  font-size: var(--t-5);
-  font-weight: var(--w-black);
-}
-
-/* ---------- template: a story page ---------- */
-
-.ys .ys-section {
-  padding-inline: var(--s-5);
+.ys .ys-h2,
+.ys .ys-lead {
+  text-align: start;
 }
 
 .ys .ys-h2 + .ys-lead {
@@ -207,7 +195,48 @@
   margin-top: var(--s-6);
 }
 
-/* ---------- template: a card page ---------- */
+/* ---------- one action, flat surfaces ---------- */
+
+.ys .ys-btn {
+  min-height: 54px;
+  padding: 0 var(--s-5);
+  border-radius: var(--r-2);
+  font-size: var(--t-4);
+  font-weight: var(--w-bold);
+  transition: transform var(--ui-fast) var(--ui-ease), background var(--ui-fast) var(--ui-ease);
+}
+
+.ys .ys-btn--primary {
+  width: 100%;
+}
+
+.ys .ys-btn:active {
+  transform: scale(0.975);
+}
+
+.ys .ys-name-input,
+.ys .ys-input {
+  min-height: 54px;
+  border-radius: var(--r-2);
+  border: var(--line-gold);
+  background: rgba(0, 0, 0, 0.25);
+  font-size: var(--t-4);
+}
+
+.ys .ys-name-row,
+.ys .ys-vault-row {
+  display: flex;
+  gap: var(--s-2);
+  align-items: stretch;
+}
+
+.ys .ys-name-row .ys-btn,
+.ys .ys-vault-row .ys-btn {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+/* ---------- cards: hairline, no glow ---------- */
 
 .ys .ys-quiz,
 .ys .ys-secret,
@@ -217,7 +246,7 @@
   border: var(--line-gold);
   border-radius: var(--r-3);
   background: var(--surface);
-  box-shadow: var(--shadow-1);
+  box-shadow: none;
   padding: var(--s-5);
 }
 
@@ -226,23 +255,23 @@
   border-radius: var(--r-2);
   border: var(--line-soft);
   font-size: var(--t-4);
-  transition: transform var(--ui-fast) var(--ui-ease), background var(--ui-fast) var(--ui-ease);
+  transition: transform var(--ui-fast) var(--ui-ease);
 }
 
 .ys .ys-choice:not(:disabled):active {
   transform: scale(0.985);
 }
 
-/* ---------- template: an interaction page ---------- */
+/* ---------- interaction pages ---------- */
 
 .ys .ys-scratch {
   border-radius: var(--r-3);
   border: var(--line-gold);
-  box-shadow: var(--shadow-1);
+  box-shadow: none;
 }
 
 .ys .ys-scratch-msg {
-  font-size: var(--t-4);
+  font-size: var(--t-3);
   line-height: var(--lh-body);
   font-weight: var(--w-mid);
 }
@@ -250,24 +279,26 @@
 .ys .ys-scratch-hint,
 .ys .ys-letters-hint,
 .ys .ys-voice-hint,
-.ys .ys-name-q,
 .ys .ys-gift2-hint,
 .ys .ys-shake-hint {
   font-size: var(--t-2);
   line-height: var(--lh-snug);
-  color: rgba(247, 233, 225, 0.6);
+  color: rgba(247, 233, 225, 0.55);
 }
 
 .ys .ys-name-q {
-  font-size: var(--t-4);
-  color: rgba(247, 233, 225, 0.8);
   margin-bottom: var(--s-4);
+  font-size: var(--t-4);
+  line-height: var(--lh-snug);
+  color: rgba(247, 233, 225, 0.85);
+  text-align: start;
 }
 
 .ys .ys-name-msg--solo {
   font-size: var(--t-5);
   line-height: 1.85;
   font-weight: var(--w-mid);
+  color: var(--fg);
 }
 
 .ys .ys-letter {
@@ -280,14 +311,7 @@
   border-radius: var(--r-1);
 }
 
-/* ---------- template: the gate ---------- */
-
-.ys-gate .ys-btn,
-.ys .ys-lock {
-  border-radius: var(--r-2);
-}
-
-/* ---------- template: the last page ---------- */
+/* ---------- the last page ---------- */
 
 .ys .ys-finale {
   padding-inline: var(--s-5);
@@ -295,11 +319,4 @@
 
 .ys .ys-badge {
   border-radius: var(--r-1);
-}
-
-/* ---------- progress, quiet and legible ---------- */
-
-.ys .ys-pager-arrow svg {
-  width: 18px;
-  height: 18px;
 }
