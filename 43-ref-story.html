@@ -1,11 +1,11 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ref story</title><style>@font-face{font-family:C;src:url("https://mohamedadel2008.github.io/yasmin/29-26-asset-cairo-arabic.woff2") format("woff2");font-weight:200 1000;font-display:block}@font-face{font-family:S;src:url("https://mohamedadel2008.github.io/yasmin/31-28-asset-playfair-italic.woff2") format("woff2");font-style:italic;font-weight:500;font-display:block}@font-face{font-family:N;src:url("https://mohamedadel2008.github.io/yasmin/1-naskh-bold.woff2") format("woff2");font-weight:700;font-display:block}
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:390px;margin:0 auto;min-height:844px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:64px 26px;text-align:center;background:#20171f;color:#fff6ef;font-family:C,sans-serif;position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}
-body:before{content:"";position:fixed;inset:0;width:390px;margin:0 auto;z-index:0;background:radial-gradient(120% 70% at 50% -6%,rgba(140,66,87,.55),transparent 62%),radial-gradient(90% 60% at 88% 104%,rgba(97,51,68,.42),transparent 64%),radial-gradient(70% 50% at 6% 62%,rgba(84,44,60,.34),transparent 70%),linear-gradient(180deg,#241721,#1d131c 52%,#150c13)}
+body:before{content:"";position:fixed;inset:0;width:390px;margin:0 auto;z-index:0;background:radial-gradient(130% 72% at 50% -8%,rgba(186,92,116,.62),transparent 60%),radial-gradient(95% 62% at 86% 106%,rgba(126,62,84,.5),transparent 62%),radial-gradient(72% 52% at 4% 58%,rgba(104,50,70,.42),transparent 70%),linear-gradient(180deg,#301d29,#241620 54%,#1a1019)}
 .h{position:fixed;inset:0;width:390px;margin:0 auto;z-index:1;pointer-events:none;overflow:hidden}
-.h i{position:absolute;color:#f7c2cf;opacity:0;animation:d linear infinite;font-style:normal}
+.h i{position:absolute;color:#f28aa6;opacity:0;animation:d linear infinite;font-style:normal;text-shadow:0 0 10px rgba(242,138,166,.5)}
 .h i.g{color:#e8c27a}
-@keyframes d{0%{opacity:0;transform:translate3d(0,18px,0) scale(.85)}14%,76%{opacity:var(--o,.4)}100%{opacity:0;transform:translate3d(var(--x,-14px),-150px,0) scale(1.06) rotate(16deg)}}
+@keyframes d{0%{opacity:0;transform:translate3d(0,18px,0) scale(.85)}14%,76%{opacity:var(--o,.62)}100%{opacity:0;transform:translate3d(var(--x,-14px),-150px,0) scale(1.06) rotate(16deg)}}
 main{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%}
 .k{font-size:11px;letter-spacing:.26em;color:#e8c27a}
 .s{font-family:S,serif;font-style:italic}
@@ -18,8 +18,8 @@ main{position:relative;z-index:2;display:flex;flex-direction:column;align-items:
 <script>
 var hs=document.querySelector('.h'),s=7;
 for(var i=0;i<20;i++){s=(s*9301+49297)%233280;var r=s/233280,e=document.createElement('i');
-e.textContent='\u2665';e.style.fontSize=(7+r*11).toFixed(1)+'px';e.style.left=(r*96).toFixed(1)+'%';
-e.style.top=(r*100).toFixed(1)+'%';e.style.setProperty('--o',(.18+r*.34).toFixed(2));
+e.textContent='\u2665';e.style.fontSize=(10+r*12).toFixed(1)+'px';e.style.left=(r*96).toFixed(1)+'%';
+e.style.top=(r*100).toFixed(1)+'%';e.style.setProperty('--o',(.34+r*.4).toFixed(2));
 e.style.setProperty('--x',(-40+r*80).toFixed(0)+'px');e.style.animationDuration=(16+r*22).toFixed(1)+'s';
 e.style.animationDelay=(-r*30).toFixed(1)+'s';if(i%5==0)e.className='g';hs.appendChild(e)}
 </script>
