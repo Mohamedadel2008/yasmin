@@ -1,0 +1,704 @@
+/* =========================================================
+   REDESIGN LAYER — hierarchy, rhythm, fewer cards
+   Loaded after 37-extra.css. Overrides only what it must.
+   ========================================================= */
+
+.ys {
+  --d: clamp(29px, 8.4vw, 40px);      /* chapter display */
+  --h: clamp(20px, 5.2vw, 25px);      /* sub heading */
+  --b: 16.5px;                        /* body */
+  --s: 13.5px;                        /* small */
+  --x: 11.5px;                        /* hint */
+  --gap: clamp(64px, 15vw, 104px);    /* between chapters */
+}
+
+/* ---------- rhythm ---------- */
+
+.ys .ys-section {
+  padding-block: var(--gap);
+  padding-inline: 22px;
+  max-width: 620px;
+}
+
+.ys-story .ys-section + .ys-section {
+  border-top: 0;
+}
+
+/* a short centred rule instead of a full divider line */
+.ys-story .ys-section + .ys-section::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 1px;
+  margin: 0 auto calc(var(--gap) * -0.62);
+  background: linear-gradient(90deg, rgba(232, 194, 122, 0), rgba(232, 194, 122, 0.55), rgba(232, 194, 122, 0));
+}
+
+.ys .ys-section--dark {
+  background: none;
+}
+
+/* ---------- type scale ---------- */
+
+.ys .ys-chapter {
+  margin: 0;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(232, 194, 122, 0.95);
+}
+
+.ys .ys-chapter-rule {
+  opacity: 0.55;
+}
+
+.ys .ys-h2 {
+  margin: 18px 0 0;
+  font-size: var(--d);
+  font-weight: 900;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.ys .ys-lead {
+  margin: 14px 0 0;
+  font-size: var(--b);
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 32ch;
+  text-wrap: pretty;
+}
+
+.ys .ys-h2 + .ys-lead {
+  margin-top: 12px;
+}
+
+/* every section body starts a comfortable distance under the lead */
+.ys .ys-h2 + .ys-lead + *,
+.ys .ys-lead + * {
+  margin-top: 34px;
+}
+
+/* ---------- remove the identical card from everything that does not earn it ---------- */
+
+.ys .ys-name,
+.ys .ys-vault,
+.ys .ys-shake,
+.ys .ys-letters,
+.ys .ys-msgimg,
+.ys .ys-voice,
+.ys .ys-badges,
+.ys .ys-luck,
+.ys .ys-home,
+.ys .ys-quiz,
+.ys .ys-song,
+.ys .ys-wishes,
+.ys .ys-secret,
+.ys .ys-gift2,
+.ys .ys-counter,
+.ys .ys-scratch-wrap {
+  margin-top: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* the counter becomes an open line, not a pill */
+.ys .ys-counter {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  margin-top: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.ys .ys-counter-num {
+  font-size: clamp(30px, 8vw, 38px);
+  color: var(--gold);
+}
+
+.ys .ys-counter-label {
+  font-size: var(--x);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 239, 0.55);
+}
+
+/* ---------- quiz: open, big, no box ---------- */
+
+.ys .ys-quiz {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 26px;
+}
+
+.ys .ys-quiz-q {
+  font-size: clamp(22px, 6vw, 27px);
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.ys .ys-choice {
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0;
+  background: none;
+  padding-inline: 0;
+  min-height: 64px;
+}
+
+.ys .ys-choice:not(:disabled):active {
+  background: rgba(233, 164, 183, 0.08);
+}
+
+.ys .ys-choice.is-right {
+  background: none;
+  border-bottom-color: rgba(127, 201, 165, 0.75);
+}
+
+.ys .ys-choice.is-wrong {
+  background: none;
+  border-bottom-color: rgba(240, 138, 155, 0.8);
+}
+
+.ys .ys-choice-index {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.ys .ys-quiz-feedback {
+  padding: 16px 0 0;
+  border-radius: 0;
+  background: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- song player: a player, not a card ---------- */
+
+.ys .ys-song {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 22px;
+}
+
+.ys .ys-song-btn {
+  width: 58px;
+  height: 58px;
+}
+
+/* ---------- wishes: numbered lines ---------- */
+
+.ys .ys-wishes {
+  display: grid;
+  gap: 0;
+}
+
+.ys .ys-wish {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  align-items: baseline;
+  gap: 14px;
+  padding: 22px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  background: none;
+}
+
+.ys .ys-wish:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ys .ys-wish-num {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.ys .ys-wish p {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+/* ---------- secret question ---------- */
+
+.ys .ys-secret {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 26px;
+}
+
+.ys .ys-secret-q {
+  font-size: clamp(19px, 5.2vw, 22px);
+  font-weight: 800;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.ys .ys-secret-fb {
+  border: 0;
+  border-inline-start: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0;
+  padding: 4px 0 4px 16px;
+  padding-inline: 16px 0;
+}
+
+.ys .ys-secret-fb.is-right {
+  border-color: #7fc9a5;
+  background: none;
+}
+
+.ys .ys-secret-fb.is-wrong {
+  border-color: #f08a9b;
+  background: none;
+}
+
+/* ---------- hidden things: one open list, each item its own shape ---------- */
+
+.ys .ys-gift2 {
+  text-align: center;
+}
+
+.ys .ys-name,
+.ys .ys-shake,
+.ys .ys-letters,
+.ys .ys-vault,
+.ys .ys-voice,
+.ys .ys-msgimg {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  padding-top: 26px;
+}
+
+.ys .ys-name-q,
+.ys .ys-vault-title,
+.ys .ys-shake-hint,
+.ys .ys-letters-hint {
+  font-size: var(--b);
+  font-weight: 700;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.ys .ys-name-input,
+.ys .ys-vault-row .ys-name-input {
+  border: 0;
+  border-bottom: 1px solid rgba(232, 194, 122, 0.45);
+  border-radius: 0;
+  background: none;
+  padding-inline: 0;
+}
+
+.ys .ys-name-msg,
+.ys .ys-shake-msg,
+.ys .ys-letters-msg,
+.ys .ys-vault-body {
+  font-size: var(--s);
+  line-height: 1.9;
+  color: var(--rose);
+  text-wrap: pretty;
+}
+
+/* ---------- letters: a real grid, clear states ---------- */
+
+.ys .ys-letters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.ys .ys-letter {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--fg);
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1;
+  transition: transform 0.18s var(--ease), background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease), opacity 0.18s var(--ease);
+}
+
+.ys .ys-letter.is-picked {
+  background: rgba(232, 194, 122, 0.14);
+  border-color: rgba(232, 194, 122, 0.8);
+  color: var(--gold);
+  transform: scale(0.94);
+  opacity: 0.6;
+}
+
+.ys .ys-letters.is-done .ys-letter {
+  border-color: rgba(232, 194, 122, 0.55);
+  color: var(--gold);
+  opacity: 0.45;
+}
+
+.ys .ys-letters-slots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+  direction: rtl;
+}
+
+.ys .ys-letters-slot {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 54px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  font-size: 24px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.14);
+}
+
+.ys .ys-letters-slot.is-on {
+  border-bottom-color: var(--gold);
+  color: var(--gold);
+}
+
+.ys .ys-letters.is-wrong .ys-letters-grid {
+  animation: ys-shake 0.4s ease both;
+}
+
+.ys .ys-letters-done-word {
+  margin-top: 18px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 30px;
+  color: var(--gold);
+  text-align: center;
+  animation: ys-rise 0.5s var(--ease) both;
+}
+
+/* ---------- vault: a door ---------- */
+
+.ys .ys-vault {
+  text-align: start;
+}
+
+.ys .ys-vault-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 24px;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* ---------- voice: a big round button and a rule ---------- */
+
+.ys .ys-voice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 6px 16px;
+}
+
+.ys .ys-voice-btn {
+  grid-row: span 2;
+  width: 62px;
+  height: 62px;
+  font-size: 17px;
+  border: 1px solid rgba(233, 164, 183, 0.55);
+  background: rgba(233, 164, 183, 0.12);
+}
+
+.ys .ys-voice-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.ys .ys-voice-hint {
+  font-size: var(--x);
+  color: rgba(255, 246, 239, 0.55);
+}
+
+/* ---------- badges & luck: quiet, no boxes ---------- */
+
+.ys .ys-badges {
+  text-align: start;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  padding-top: 22px;
+}
+
+.ys .ys-badges-row {
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ys .ys-medal {
+  width: 38px;
+  height: 38px;
+  font-size: 15px;
+}
+
+.ys .ys-luck {
+  text-align: start;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  padding-top: 22px;
+  margin-top: 34px;
+}
+
+.ys .ys-luck-head {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ys .ys-luck-line {
+  margin-top: 8px;
+  font-size: var(--b);
+  line-height: 1.8;
+  color: var(--fg);
+  text-wrap: pretty;
+  max-width: 30ch;
+}
+
+.ys .ys-hero .ys-luck {
+  margin-top: 26px;
+  text-align: center;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.ys .ys-hero .ys-luck-line {
+  margin-inline: auto;
+}
+
+/* ---------- add to home screen ---------- */
+
+.ys .ys-home {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  padding-top: 22px;
+  text-align: start;
+}
+
+.ys .ys-home-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--fg);
+}
+
+.ys .ys-home-copy {
+  margin-top: 8px;
+  font-size: var(--s);
+  line-height: 1.85;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.ys .ys-home-steps {
+  font-size: var(--x);
+  color: rgba(255, 246, 239, 0.5);
+}
+
+.ys .ys-home .ys-btn {
+  margin-top: 16px;
+}
+
+/* ---------- message card: a real measure ---------- */
+
+.ys .ys-msgimg {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  padding-top: 26px;
+}
+
+.ys .ys-msgimg-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: start;
+  font-size: clamp(18px, 4.8vw, 20px);
+  line-height: 1.85;
+  color: var(--fg);
+  max-width: 32ch;
+}
+
+.ys .ys-msgimg-card p {
+  text-wrap: pretty;
+}
+
+.ys .ys-msgimg-card p + p {
+  margin-top: 4px;
+}
+
+.ys .ys-msgimg-sign {
+  margin-top: 18px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--rose);
+}
+
+.ys .ys-msgimg .ys-btn {
+  margin-top: 22px;
+  width: auto;
+  min-width: 200px;
+}
+
+/* ---------- photo bands: bigger, full bleed ---------- */
+
+.ys .ys-band {
+  height: clamp(300px, 74vw, 460px);
+}
+
+.ys .ys-band-cap {
+  font-size: 21px;
+  bottom: 26px;
+}
+
+/* ---------- section footer ---------- */
+
+.ys .ys-sec-foot {
+  margin-top: 46px;
+  padding-block: 0;
+  opacity: 0.7;
+}
+
+.ys .ys-sec-slogan,
+.ys .ys-sec-mark {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+}
+
+/* ---------- hero ---------- */
+
+.ys .ys-hero {
+  padding-bottom: clamp(56px, 13vw, 92px);
+}
+
+.ys .ys-hero-title {
+  max-width: 18ch;
+  margin-inline: auto;
+}
+
+.ys .ys-hero-sub {
+  max-width: 30ch;
+  margin-inline: auto;
+}
+
+.ys .ys-hero-actions {
+  margin-top: 28px;
+}
+
+/* ---------- finale ---------- */
+
+.ys .ys-finale .ys-badge {
+  border-radius: 10px;
+}
+
+/* ---------- desktop keeps the same system, wider measure ---------- */
+
+@media (min-width: 720px) {
+  .ys .ys-section {
+    max-width: 720px;
+    padding-inline: 32px;
+  }
+
+  .ys .ys-lead {
+    max-width: 38ch;
+  }
+}
+
+.ys .ys-msgimg-close {
+  margin-top: 14px;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+/* ---------- hierarchy: the hero outranks every chapter ---------- */
+
+.ys .ys-h2 {
+  font-size: clamp(26px, 7.2vw, 34px);
+  line-height: 1.26;
+}
+
+.ys .ys-hero-title {
+  font-size: clamp(34px, 9.6vw, 52px);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- the live counter: open numbers, no card ---------- */
+
+.ys .ys-live {
+  margin-top: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.ys .ys-live-head {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(232, 194, 122, 0.9);
+}
+
+.ys .ys-live-grid {
+  margin-top: 16px;
+  gap: 2px;
+}
+
+.ys .ys-live-num {
+  font-size: clamp(26px, 7.4vw, 32px);
+  color: var(--fg);
+  text-shadow: none;
+}
+
+.ys .ys-live-cell.is-beating .ys-live-num {
+  color: var(--rose);
+}
+
+.ys .ys-live-label {
+  font-size: 10.5px;
+  color: rgba(255, 246, 239, 0.5);
+}
+
+.ys .ys-live-foot {
+  margin-top: 12px;
+  font-size: 10.5px;
+  color: rgba(255, 246, 239, 0.4);
+}
+
+/* ---------- dossier: give the stamp its own room ---------- */
+
+.ys .ys-dossier {
+  padding-top: 54px;
+}
+
+.ys .ys-stamp {
+  top: 18px;
+}
+
+/* ---------- quiz & secret: start-aligned text ---------- */
+
+.ys .ys-quiz {
+  text-align: start;
+}
+
+.ys .ys-quiz.is-done {
+  text-align: center;
+}
+
+.ys .ys-quiz-q {
+  text-align: start;
+}
+
+.ys .ys-guide p {
+  text-align: start;
+}
+
+.ys .ys-secret {
+  text-align: start;
+}
