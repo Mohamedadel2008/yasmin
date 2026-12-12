@@ -741,3 +741,152 @@
 .ys .ys-vault-title { font-weight: 800; }
 .ys .ys-msgimg-sign { font-weight: 700; }
 .ys .ys-input::placeholder { font-size: 18px; }
+
+/* ---------- chapters as pages ---------- */
+
+.ys.ys-story[data-page] > section {
+  display: none;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+.ys.ys-story[data-page="0"] > section:nth-of-type(1),
+.ys.ys-story[data-page="1"] > section:nth-of-type(2),
+.ys.ys-story[data-page="2"] > section:nth-of-type(3),
+.ys.ys-story[data-page="3"] > section:nth-of-type(4),
+.ys.ys-story[data-page="4"] > section:nth-of-type(5),
+.ys.ys-story[data-page="5"] > section:nth-of-type(6),
+.ys.ys-story[data-page="6"] > section:nth-of-type(7),
+.ys.ys-story[data-page="7"] > section:nth-of-type(8),
+.ys.ys-story[data-page="8"] > section:nth-of-type(9),
+.ys.ys-story[data-page="9"] > section:nth-of-type(10),
+.ys.ys-story[data-page="10"] > section:nth-of-type(11),
+.ys.ys-story[data-page="11"] > section:nth-of-type(12),
+.ys.ys-story[data-page="12"] > section:nth-of-type(13),
+.ys.ys-story[data-page="13"] > section:nth-of-type(14) {
+  display: block;
+}
+
+.ys .ys-pager {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(23, 14, 21, 0) 0%, rgba(23, 14, 21, 0.94) 34%, rgba(23, 14, 21, 0.99) 100%);
+}
+
+.ys .ys-pager-track {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 80;
+  display: block;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ys .ys-pager-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose), var(--gold));
+  transition: width 0.35s var(--ease);
+}
+
+.ys .ys-pager-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ys .ys-pager-btn--next {
+  margin-inline-start: auto;
+  border-color: rgba(232, 194, 122, 0.5);
+  background: rgba(232, 194, 122, 0.12);
+  color: var(--gold);
+}
+
+.ys .ys-pager-btn:disabled {
+  opacity: 0.3;
+}
+
+.ys .ys-pager-count {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* ---------- time of day ---------- */
+
+.ys.ys-story[data-day="morning"] .ys-ambience {
+  background:
+    radial-gradient(ellipse at 22% 0%, rgba(232, 194, 122, 0.26), transparent 55%),
+    radial-gradient(ellipse at 82% 96%, rgba(233, 164, 183, 0.2), transparent 62%),
+    var(--bg);
+}
+
+.ys.ys-story[data-day="day"] .ys-ambience {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(233, 164, 183, 0.2), transparent 60%),
+    radial-gradient(ellipse at 12% 92%, rgba(101, 53, 73, 0.3), transparent 58%),
+    var(--bg);
+}
+
+.ys.ys-story[data-day="evening"] .ys-ambience {
+  background:
+    radial-gradient(ellipse at 74% 4%, rgba(206, 122, 96, 0.26), transparent 58%),
+    radial-gradient(ellipse at 20% 96%, rgba(120, 56, 80, 0.34), transparent 60%),
+    var(--bg);
+}
+
+.ys.ys-story[data-day="night"] .ys-ambience {
+  background:
+    radial-gradient(ellipse at 50% 24%, rgba(84, 60, 122, 0.34), transparent 64%),
+    radial-gradient(ellipse at 84% 92%, rgba(120, 56, 80, 0.26), transparent 60%),
+    var(--bg);
+}
+
+/* ---------- reminder + next birthday ---------- */
+
+.ys .ys-reminder {
+  margin-top: 18px;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.ys .ys-reminder-note {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.ys .ys-next-birthday {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.ys .ys-next-num {
+  font-family: var(--sans);
+  font-weight: 900;
+  font-size: 17px;
+  color: var(--gold);
+}
+
+.ys .ys-vault--third {
+  margin-top: 26px;
+}
