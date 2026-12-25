@@ -1200,3 +1200,8 @@ body {
   justify-content: center;
   gap: 10px;
 }
+
+/* the wide video: full width card, letterboxed, never cropped */
+.ys .ys-shot--video-wide{width:100% !important;max-width:100% !important;margin-left:auto;margin-right:auto}
+.ys .ys-shot--video-wide .ys-shot-frame{padding:0}
+.ys .ys-shot--video-wide .ys-shot-frame video{display:block;width:100%;height:auto;aspect-ratio:854 / 366;object-fit:contain;background:#1b0609}
