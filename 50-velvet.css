@@ -972,3 +972,77 @@ body {
 .ys .ys-scratch {
   padding-block: 26px !important;
 }
+
+/* =========================================================
+   51 — fix pass (Dec 25 2026)
+   Repairs only: no colour-scheme, copy or layout redesign.
+   ========================================================= */
+
+/* 1. children that the "> *" rule above turned into static boxes.
+      The dossier stamp, the certificate close button, the scratch
+      canvas and the two flip faces must stay absolutely placed. */
+.ys .ys-dossier > .ys-stamp,
+.ys .ys-cert > .ys-cert-shot-x,
+.ys .ys-scratch > .ys-scratch-canvas,
+.ys .ys-reason-card > .ys-reason-face {
+  position: absolute !important;
+  z-index: 1;
+}
+
+/* 2. the flip card is a cream card now, so both faces have to be
+      cream too — the old dark gradients left maroon text unreadable. */
+.ys .ys-reason-front {
+  background: linear-gradient(160deg, #fff9ef, #f4e6cd) !important;
+  border-color: rgba(201, 162, 86, 0.42) !important;
+}
+.ys .ys-reason-back {
+  background: linear-gradient(160deg, #fdf3e2, #f1dfc4) !important;
+  border-color: rgba(201, 162, 86, 0.5) !important;
+}
+.ys .ys-reason-num { color: #8a5a20 !important; }
+.ys .ys-reason-tap { color: #7a3a47 !important; }
+.ys .ys-reason-text { color: var(--v-maroon) !important; }
+
+/* 3. hint lines that sit on the velvet ground, not on a card:
+      cream, not maroon. Maroon on velvet was ~1.9 contrast. */
+.ys .ys-reason-hint,
+.ys .ys-scratch-hint,
+.ys .ys-gift2-hint,
+.ys .ys-shake-hint,
+.ys .ys-letters-hint,
+.ys .ys-reminder-note { color: var(--v-on-velvet-muted) !important; }
+.ys .ys-next-num,
+.ys .ys-sign-word { color: var(--v-gold-soft) !important; }
+
+/* 4. the fur band reaches 24px outside every card, so neighbours
+      need that much room. These sat inside the band. */
+.ys .ys-section > .ys-chapter + *,
+.ys .ys-section > .ys-h2 + * { margin-top: 32px !important; }
+.ys .ys-reason-hint { margin-top: 26px !important; }
+.ys .ys-scratch-hint { margin-top: 30px !important; }
+.ys .ys-cert-wrap .ys-btn { margin-top: 34px !important; }
+.ys .ys-badge + .ys-btn { margin-top: 32px !important; }
+.ys .ys-home + .ys-reminder { margin-top: 28px !important; }
+
+/* 5. the letter page: a 400px floor on the typed body pushed the
+      closing line away from the paragraph and left dead space. */
+.ys .ys-paper-body { min-height: 0 !important; }
+
+/* 6. the finale ran 55px past one screen, so the last line sat
+      under the pager. */
+.ys .ys-finale { padding-bottom: 60px !important; }
+.ys .ys-finale-foot { margin-top: 18px !important; }
+.ys .ys-finale .ys-btn { margin-top: 20px !important; }
+
+.ys .ys-badge { margin-bottom: 16px !important; }
+
+/* badge hint sits on the velvet ground below the badge, not on it */
+.ys .ys-badge-hint { color: var(--v-on-velvet-muted) !important; }
+
+/* keep the finale inside one phone screen so the pager never covers it */
+.ys .ys-finale-heart { height: 206px !important; }
+.ys .ys-finale-foot { margin-top: 12px !important; }
+.ys .ys-badge-hint { margin-top: 16px !important; }
+.ys .ys-finale { padding-bottom: 44px !important; }
+
+.ys .ys-finale-foot { margin-top: 4px !important; }
