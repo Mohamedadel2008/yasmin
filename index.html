@@ -30,7 +30,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" href="./29-26-asset-cairo-arabic.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./30-27-asset-cairo-latin.woff2" crossorigin>
-    <script type="module" crossorigin src="./4-38-app4.js?v=56"></script>
+    <script type="module" crossorigin src="./4-38-app4.js?v=57"></script>
     <link rel="stylesheet" crossorigin href="./33-35-style4.css?v=11">
     <link rel="stylesheet" crossorigin href="./34-36-plus.css?v=11">
     <link rel="stylesheet" crossorigin href="./2-37-extra.css?v=14">
@@ -107,5 +107,70 @@
 </head>
   <body>
     <div id="root"></div>
-  </body>
+    <!-- background music: his whole YouTube playlist, played straight through -->
+  <div id="ys-yt-host" aria-hidden="true" style="position:fixed;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:0"></div>
+  <script>
+  (function () {
+    var LIST = "PLexn-PY1iOb0";
+    var host = document.getElementById("ys-yt-host");
+    var player = null, ready = false, want = false, vol = 100, ducked = false;
+    var frame = document.createElement("iframe");
+    frame.id = "ys-yt-frame";
+    frame.setAttribute("allow", "autoplay; encrypted-media");
+    frame.style.cssText = "width:2px;height:2px;border:0";
+    frame.src = "https://www.youtube.com/embed/videoseries?list=" + LIST + "&enablejsapi=1&controls=0&modestbranding=1&playsinline=1&loop=1&origin=" + encodeURIComponent(location.origin);
+    host.appendChild(frame);
+    window.onYouTubeIframeAPIReady = function () {
+      player = new YT.Player("ys-yt-frame", {
+        events: {
+          onReady: function () {
+            ready = true;
+            try { player.setVolume(ducked ? 18 : vol); } catch (e) {}
+            if (want) { try { player.playVideo(); } catch (e) {} }
+          },
+          onStateChange: function (e) {
+            if (e.data === 0) { try { player.playVideo(); } catch (err) {} }
+          }
+        }
+      });
+    };
+    var api = document.createElement("script");
+    api.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(api);
+    window.__ysYt = {
+      play: function () { want = true; if (ready) { try { player.playVideo(); } catch (e) {} } },
+      pause: function () { want = false; if (ready) { try { player.pauseVideo(); } catch (e) {} } },
+      vol: function (v) { vol = v; if (ready) { try { player.setVolume(v); } catch (e) {} } },
+      state: function () { try { return ready ? player.getPlayerState() : -1; } catch (e) { return -1; } },
+      ready: function () { return ready; },
+      info: function () { try { var d = player.getVideoData(), l = player.getPlaylist(); return { title: d && d.title, video: d && d.video_id, list: l, index: player.getPlaylistIndex(), vol: player.getVolume() }; } catch (e) { return String(e); } }
+    };
+    function hook() {
+      var a = document.querySelector("audio");
+      if (!a) { setTimeout(hook, 300); return; }
+      if (a.__ysHooked) return;
+      a.__ysHooked = true;
+      a.addEventListener("play", function () { window.__ysYt.play(); });
+      a.addEventListener("pause", function () { window.__ysYt.pause(); });
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) { window.__ysYt.pause(); }
+        else if (!a.paused) { window.__ysYt.play(); }
+      });
+    }
+    hook();
+    setInterval(function () {
+      if (typeof window.__ysDuck === "function" && !window.__ysDuck.__chained) {
+        var orig = window.__ysDuck;
+        var chained = function (on) {
+          try { orig(on); } catch (e) {}
+          ducked = !!on;
+          if (ready) { try { player.setVolume(on ? 18 : vol); } catch (e) {} }
+        };
+        chained.__chained = true;
+        window.__ysDuck = chained;
+      }
+    }, 500);
+  })();
+  </script>
+</body>
 </html>
