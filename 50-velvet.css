@@ -1046,3 +1046,9 @@ body {
 .ys .ys-finale { padding-bottom: 44px !important; }
 
 .ys .ys-finale-foot { margin-top: 4px !important; }
+
+/* 7. vertical balance: short pages sat in the top half with the bottom
+      third empty. Centre the block inside the screen, and fall back to
+      top-aligned (safe) on pages whose content is taller than a screen. */
+.ys .ys-story > section { justify-content: safe center; }
+.ys .ys-section--video { justify-content: safe center; }
