@@ -30,7 +30,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" href="./29-26-asset-cairo-arabic.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./30-27-asset-cairo-latin.woff2" crossorigin>
-    <script type="module" crossorigin src="./4-38-app4.js?v=60"></script>
+    <script type="module" crossorigin src="./4-38-app4.js?v=61"></script>
     <link rel="stylesheet" crossorigin href="./33-35-style4.css?v=11">
     <link rel="stylesheet" crossorigin href="./34-36-plus.css?v=11">
     <link rel="stylesheet" crossorigin href="./2-37-extra.css?v=14">
@@ -125,7 +125,7 @@
         events: {
           onReady: function () {
             ready = true;
-            try { player.setVolume(ducked ? 18 : vol); } catch (e) {}
+            try { player.setVolume(ducked ? 40 : vol); } catch (e) {}
             if (want) { try { player.playVideo(); } catch (e) {} }
           },
           onStateChange: function (e) {
@@ -160,6 +160,14 @@
       });
     }
     hook();
+    // if the phone pauses the music when the video starts, put it back (ducked, not stopped)
+    setInterval(function () {
+      if (!want || !ready) return;
+      try {
+        var st = player.getPlayerState();
+        if (st !== 1 && st !== 3) player.playVideo();
+      } catch (e) {}
+    }, 1200);
     // some mobile browsers only allow sound after a real tap: retry on any touch
     ["pointerdown", "touchstart", "click"].forEach(function (ev) {
       document.addEventListener(ev, function () {
@@ -174,7 +182,7 @@
         var chained = function (on) {
           try { orig(on); } catch (e) {}
           ducked = !!on;
-          if (ready) { try { player.setVolume(on ? 18 : vol); } catch (e) {} }
+          if (ready) { try { player.setVolume(on ? 40 : vol); } catch (e) {} }
         };
         chained.__chained = true;
         window.__ysDuck = chained;
