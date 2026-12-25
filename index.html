@@ -30,7 +30,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" href="./29-26-asset-cairo-arabic.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./30-27-asset-cairo-latin.woff2" crossorigin>
-    <script type="module" crossorigin src="./4-38-app4.js?v=67"></script>
+    <script type="module" crossorigin src="./4-38-app4.js?v=69"></script>
     <link rel="stylesheet" crossorigin href="./33-35-style4.css?v=11">
     <link rel="stylesheet" crossorigin href="./34-36-plus.css?v=11">
     <link rel="stylesheet" crossorigin href="./2-37-extra.css?v=14">
@@ -208,6 +208,94 @@
         window.__ysDuck = chained;
       }
     }, 500);
+  })();
+  </script>
+  <!-- pages with something to do: you finish it before moving on -->
+  <style>
+    .ys-gate-hint{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:9999;
+      max-width:min(88vw,340px);padding:12px 16px;border-radius:14px;text-align:center;
+      background:#fbf2e1;color:#4a1a26;border:1px solid rgba(201,162,86,.6);
+      box-shadow:0 14px 34px rgba(20,4,10,.5);font-family:var(--sans);font-size:14px;line-height:1.6;
+      opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+    .ys-gate-hint.is-on{opacity:1;transform:translate(-50%,0)}
+  </style>
+  <script>
+  (function () {
+    function pages() { return [].slice.call(document.querySelectorAll(".ys-story > section, .ys-story > .ys-finale")); }
+    function curIdx() {
+      var ps = pages();
+      for (var i = 0; i < ps.length; i++) {
+        var r = ps[i].getBoundingClientRect();
+        if (r.height > 0 && r.top < window.innerHeight - 40 && r.bottom > 40) return i;
+      }
+      return -1;
+    }
+    var TAPS = { 1: 1, 2: 3, 3: 1, 14: 3, 15: 1, 16: 4 };
+    var taps = {}, blocks = {}, skip = {}, last = -1, hintEl = null, hintT = 0;
+
+    document.addEventListener("pointerdown", function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest(".ys-pager-arrow")) return;
+      var i = curIdx();
+      if (i >= 0) taps[i] = (taps[i] || 0) + 1;
+    }, true);
+    document.addEventListener("pointermove", function (e) {
+      if (!e.target || !e.target.closest || !e.target.closest("canvas")) return;
+      var i = curIdx();
+      if (i >= 0) taps[i] = (taps[i] || 0) + 1;
+    }, true);
+
+    function done(i, sec) {
+      if (skip[i]) return true;
+      if (i === 10) return (taps[i] || 0) >= 14;
+      if (i === 11) return !!sec.querySelector(".ys-secret-fb");
+      if (i === 13) return !!sec.querySelector(".ys-gift2.is-open");
+      if (i === 19) {
+        var a = sec.querySelector("audio");
+        return !!(a && (a.currentTime > 0.4 || (sec.innerText || "").indexOf("شغالة") >= 0));
+      }
+      if (i === 22) return !!sec.querySelector(".ys-wheel-out");
+      if (i === 23) return !!sec.querySelector(".ys-dot-line.is-close");
+      if (i === 24) return /٧\s*\/\s*٧/.test(sec.innerText || "");
+      if (i === 25) return !!sec.querySelector(".ys-st-final");
+      if (TAPS[i] !== undefined) return (taps[i] || 0) >= TAPS[i];
+      return true;
+    }
+
+    function hint(msg) {
+      if (!hintEl) {
+        hintEl = document.createElement("div");
+        hintEl.className = "ys-gate-hint";
+        document.body.appendChild(hintEl);
+      }
+      hintEl.textContent = msg;
+      hintEl.classList.add("is-on");
+      clearTimeout(hintT);
+      hintT = setTimeout(function () { hintEl.classList.remove("is-on"); }, 2600);
+    }
+
+    function check() {
+      var i = curIdx();
+      if (i < 0) return;
+      if (last >= 0 && i > last) {
+        var ps = pages();
+        var prev = ps[last];
+        if (prev && !done(last, prev)) {
+          blocks[last] = (blocks[last] || 0) + 1;
+          var back = document.querySelector(".ys-pager-arrow--prev");
+          if (back) back.click();
+          if (blocks[last] >= 5) {
+            skip[last] = true;
+            hint("ماشي، عدّيها. بس ارجعي لها بعدين.");
+          } else {
+            hint("لسه فاضل حاجة في الصفحة اللي فاتت. خلّصيها الأول.");
+          }
+          return;
+        }
+      }
+      last = i;
+    }
+    setInterval(check, 160);
   })();
   </script>
 </body>
