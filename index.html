@@ -30,7 +30,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" href="./29-26-asset-cairo-arabic.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./30-27-asset-cairo-latin.woff2" crossorigin>
-    <script type="module" crossorigin src="./4-38-app4.js?v=40"></script>
+    <script type="module" crossorigin src="./4-38-app4.js?v=41"></script>
     <link rel="stylesheet" crossorigin href="./33-35-style4.css?v=11">
     <link rel="stylesheet" crossorigin href="./34-36-plus.css?v=11">
     <link rel="stylesheet" crossorigin href="./2-37-extra.css?v=14">
@@ -39,6 +39,18 @@
     <style>
       .ys-hero-photo-frame { border-radius: 999px 999px 18px 18px; }
       .ys-hero-photo-frame img { aspect-ratio: 4 / 3; object-position: 50% 42%; }
+      .ys-shot--video { max-width: 268px; margin-inline: auto; cursor: pointer; }
+      .ys-shot--video .ys-shot-frame { position: relative; }
+      .ys-shot--video .ys-shot-frame video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #1c060d; }
+      .ys-shot--video .ys-play {
+        position: absolute; inset: 0; margin: auto; width: 58px; height: 58px;
+        display: flex; align-items: center; justify-content: center;
+        border-radius: 50%; background: rgba(28, 6, 13, 0.45);
+        border: 1px solid rgba(201, 162, 86, 0.8); color: #f6ead2;
+        font-size: 20px; line-height: 1; padding-right: 4px;
+        transition: opacity 0.3s ease; pointer-events: none;
+      }
+      .ys-shot--video .ys-shot-frame.is-playing .ys-play { opacity: 0; }
     </style>
   </head>
   <body>
