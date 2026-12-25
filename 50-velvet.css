@@ -1205,3 +1205,121 @@ body {
 .ys .ys-shot--video-wide{width:100% !important;max-width:100% !important;margin-left:auto;margin-right:auto}
 .ys .ys-shot--video-wide .ys-shot-frame{padding:0}
 .ys .ys-shot--video-wide .ys-shot-frame video{display:block;width:100%;height:auto;aspect-ratio:854 / 366;object-fit:contain;background:#1b0609}
+
+/* ---------- the story: 30 questions, 90 choices, 30 endings ---------- */
+
+.ys .ys-st {
+  width: 100%;
+  max-width: 100%;
+  padding: 22px 20px 24px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fbf2e1, #f3e2c6);
+  border: 1px solid rgba(201, 162, 86, 0.55);
+  box-shadow: 0 20px 44px rgba(20, 4, 10, 0.45);
+  color: #4a1a26;
+  text-align: center;
+}
+.ys .ys-st-tag {
+  margin: 0 0 12px;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: #a2823c;
+}
+.ys .ys-st-ask {
+  margin: 0 0 16px;
+  font-size: 18px;
+  line-height: 1.75;
+  font-weight: 700;
+  color: #4a1a26;
+}
+.ys .ys-st-opt {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(201, 162, 86, 0.5);
+  background: rgba(255, 252, 245, 0.85);
+  color: #4a1a26;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease), background 0.18s var(--ease);
+}
+.ys .ys-st-opt:active {
+  transform: scale(0.985);
+  background: #f7e6c9;
+}
+.ys .ys-st-line {
+  margin: 0 0 12px;
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: #4a1a26;
+}
+.ys .ys-st-beat .ys-btn {
+  margin-top: 6px;
+}
+.ys .ys-st-rom {
+  margin: 14px 0 0;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: #8f2f45;
+  font-weight: 700;
+}
+.ys .ys-st-final {
+  margin: 16px 0 4px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(201, 162, 86, 0.45);
+  font-size: 17px;
+  line-height: 1.7;
+  font-weight: 700;
+  color: #4a1a26;
+}
+.ys .ys-st--end .ys-btn {
+  margin-top: 16px;
+}
+
+.ys .ys-st--end .ys-btn {
+  color: #6d1f31;
+  border-color: rgba(140, 47, 69, 0.45);
+  background: rgba(255, 252, 245, 0.9);
+}
+.ys .ys-st .ys-btn:not(.ys-btn--ghost) {
+  color: #fbf2e1;
+  background: linear-gradient(180deg, #8f2f45, #5c1526);
+  border: 1px solid rgba(201, 162, 86, 0.5);
+}
+
+/* the wide video page: edge to edge, the whole frame, never cropped */
+.ys .ys-section--video-wide {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-top: 0 !important;
+}
+.ys .ys-section--video-wide .ys-shot--video-wide {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.ys .ys-section--video-wide .ys-shot-frame {
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+.ys .ys-section--video-wide video {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1280 / 548 !important;
+  object-fit: contain !important;
+  background: #12060a;
+  max-height: 92vh;
+}
