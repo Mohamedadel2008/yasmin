@@ -30,7 +30,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" href="./29-26-asset-cairo-arabic.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./30-27-asset-cairo-latin.woff2" crossorigin>
-    <script type="module" crossorigin src="./4-38-app4.js?v=61"></script>
+    <script type="module" crossorigin src="./4-38-app4.js?v=62"></script>
     <link rel="stylesheet" crossorigin href="./33-35-style4.css?v=11">
     <link rel="stylesheet" crossorigin href="./34-36-plus.css?v=11">
     <link rel="stylesheet" crossorigin href="./2-37-extra.css?v=14">
@@ -160,6 +160,25 @@
       });
     }
     hook();
+    // a video stops as soon as its page is no longer on screen
+    function stopOffscreenVideo() {
+      var vids = document.querySelectorAll("video");
+      for (var i = 0; i < vids.length; i++) {
+        var v = vids[i];
+        if (v.paused) continue;
+        var r = v.getBoundingClientRect();
+        if (!(r.height > 0 && r.bottom > 40 && r.top < window.innerHeight - 40)) {
+          try { v.pause(); } catch (e) {}
+        }
+      }
+    }
+    setInterval(stopOffscreenVideo, 350);
+    document.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest(".ys-pager-arrow")) {
+        setTimeout(stopOffscreenVideo, 60);
+        setTimeout(stopOffscreenVideo, 500);
+      }
+    }, true);
     // if the phone pauses the music when the video starts, put it back (ducked, not stopped)
     setInterval(function () {
       if (!want || !ready) return;
