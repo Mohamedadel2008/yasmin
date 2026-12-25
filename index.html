@@ -30,7 +30,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" href="./29-26-asset-cairo-arabic.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./30-27-asset-cairo-latin.woff2" crossorigin>
-    <script type="module" crossorigin src="./4-38-app4.js?v=59"></script>
+    <script type="module" crossorigin src="./4-38-app4.js?v=60"></script>
     <link rel="stylesheet" crossorigin href="./33-35-style4.css?v=11">
     <link rel="stylesheet" crossorigin href="./34-36-plus.css?v=11">
     <link rel="stylesheet" crossorigin href="./2-37-extra.css?v=14">
@@ -108,7 +108,7 @@
   <body>
     <div id="root"></div>
     <!-- background music: his whole YouTube playlist, played straight through -->
-  <div id="ys-yt-host" aria-hidden="true" style="position:fixed;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:0"></div>
+  <div id="ys-yt-host" aria-hidden="true" style="position:fixed;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:1;pointer-events:none;z-index:0"></div>
   <script>
   (function () {
     var LIST = "PLexn-PY1iOb0";
@@ -143,6 +143,8 @@
       vol: function (v) { vol = v; if (ready) { try { player.setVolume(v); } catch (e) {} } },
       state: function () { try { return ready ? player.getPlayerState() : -1; } catch (e) { return -1; } },
       ready: function () { return ready; },
+      seek: function (s) { try { player.seekTo(s, true); } catch (e) {} },
+      next: function () { try { player.nextVideo(); } catch (e) {} },
       info: function () { try { var d = player.getVideoData(), l = player.getPlaylist(); return { title: d && d.title, video: d && d.video_id, list: l, index: player.getPlaylistIndex(), vol: player.getVolume() }; } catch (e) { return String(e); } }
     };
     function hook() {
@@ -158,6 +160,14 @@
       });
     }
     hook();
+    // some mobile browsers only allow sound after a real tap: retry on any touch
+    ["pointerdown", "touchstart", "click"].forEach(function (ev) {
+      document.addEventListener(ev, function () {
+        if (!want) return;
+        if (!ready) { return; }
+        try { if (player.getPlayerState() !== 1) player.playVideo(); } catch (e) {}
+      }, true);
+    });
     setInterval(function () {
       if (typeof window.__ysDuck === "function" && !window.__ysDuck.__chained) {
         var orig = window.__ysDuck;
