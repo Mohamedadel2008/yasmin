@@ -1052,3 +1052,8 @@ body {
       top-aligned (safe) on pages whose content is taller than a screen. */
 .ys .ys-story > section { justify-content: safe center; }
 .ys .ys-section--video { justify-content: safe center; }
+
+/* 8. vertical balance is applied by index.html as a top margin on the
+      first child, so the pager layout is never touched. */
+/* the short divider rule at the top of a balanced page would float alone */
+.ys .ys-balanced::before { display: none !important; }

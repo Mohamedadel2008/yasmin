@@ -30,7 +30,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" href="./29-26-asset-cairo-arabic.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="./30-27-asset-cairo-latin.woff2" crossorigin>
-    <script type="module" crossorigin src="./4-38-app4.js?v=50"></script>
+    <script type="module" crossorigin src="./4-38-app4.js?v=54"></script>
     <link rel="stylesheet" crossorigin href="./33-35-style4.css?v=11">
     <link rel="stylesheet" crossorigin href="./34-36-plus.css?v=11">
     <link rel="stylesheet" crossorigin href="./2-37-extra.css?v=14">
@@ -62,7 +62,49 @@
         document.addEventListener("ended", function (e) { if (e.target && e.target.tagName === "VIDEO") duck(false); }, true);
       })();
     </script>
-  </head>
+  
+<script>
+(function(){
+  function balance(){
+    var pages=document.querySelectorAll('.ys-story > section, .ys-story > .ys-finale');
+    for(var i=0;i<pages.length;i++){
+      var s=pages[i], first=s.firstElementChild;
+      if(!first) continue;
+      if(!s.__ysBase || !s.__ysBase.h){ s.__ysBase={h:s.clientHeight||0, mt:null}; }
+      if(s.__ysBase.h<100) continue;
+      first.style.marginTop='';
+      if(s.__ysBase.mt===null){ s.__ysBase.mt=parseFloat(getComputedStyle(first).marginTop)||0; }
+      var cs=getComputedStyle(s);
+      var padT=parseFloat(cs.paddingTop)||0, padB=parseFloat(cs.paddingBottom)||0;
+      var kids=[], k=s.children;
+      for(var j=0;j<k.length;j++){
+        var c=k[j], ccs=getComputedStyle(c);
+        if(ccs.position==='absolute'||ccs.display==='none'||c.offsetHeight<4) continue;
+        kids.push(c);
+      }
+      if(!kids.length) continue;
+      var r=s.getBoundingClientRect();
+      var top=kids[0].getBoundingClientRect().top;
+      var bot=kids[kids.length-1].getBoundingClientRect().bottom;
+      var slack=(r.bottom-padB)-(r.top+padT)-(bot-top);
+      if(slack>30 && (bot-top) < (r.height-padT-padB)){
+        first.style.marginTop=Math.round(s.__ysBase.mt+slack/2)+'px';
+        s.classList.add('ys-balanced');
+      } else {
+        first.style.marginTop='';
+        s.classList.remove('ys-balanced');
+      }
+    }
+  }
+  function later(){ clearTimeout(window.__ysBalT); window.__ysBalT=setTimeout(balance,300); }
+  document.addEventListener('DOMContentLoaded',later);
+  window.addEventListener('load',later);
+  window.addEventListener('resize',later);
+  document.addEventListener('click',later,true);
+  setInterval(balance,1800);
+})();
+</script>
+</head>
   <body>
     <div id="root"></div>
   </body>
